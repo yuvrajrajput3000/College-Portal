@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fix gap below hero image ── */
+@layer base {
+  html, body, #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    @apply bg-[#f8f9fa] text-gray-900 transition-colors duration-300;
+  }
+
+  html.dark body, html.dark #root {
+    @apply bg-[#0b0b0b] text-white;
+  }
+
+  img {
+    display: block;
+  }
+}
+
+/* ── Smooth theme transition on ALL elements ──
+   Fires when dark class is added/removed on <html>
+   Every bg, text, border smoothly crossfades in 300ms        */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* ── Prevent transition flash on first page load ──
+   Add "no-transition" class to <html> on mount,
+   remove it after 1 frame via JS (see main.jsx tip below)     */
+.no-transition *,
+.no-transition *::before,
+.no-transition *::after {
+  transition: none !important;
+}
+
+/* ── Chrome autofill fix (dark UI) ── */
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0px 1000px rgba(59, 130, 246, 0.1) inset !important;
+  -webkit-text-fill-color: inherit !important;
+  caret-color: currentColor;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 dark:bg-white/[0.03] border border-gray-200/50 dark:border-white/[0.08] backdrop-blur-xl shadow-lg dark:shadow-[0_8px_30px_rgb(0,0,0,0.12)];
+  }
+  .glass-morphism {
+    @apply bg-white/60 dark:bg-white/[0.03] border border-gray-200/50 dark:border-white/[0.08] backdrop-blur-xl;
+  }
+  .metallic-text {
+    @apply text-transparent bg-clip-text bg-gradient-to-br from-gray-900 via-gray-600 to-gray-400 dark:from-white dark:via-white/80 dark:to-white/40;
+  }
+  .silver-shining {
+    @apply bg-gradient-to-br from-gray-100 to-white dark:from-white/[0.10] dark:to-white/[0.03] border border-gray-200 dark:border-white/[0.12] shadow-inner text-gray-800 dark:text-white/90;
+  }
+  .text-meta {
+    @apply text-[10px] uppercase tracking-[0.2em] font-bold text-gray-500 dark:text-white/40;
+  }
+  .tracking-bold {
+    @apply tracking-tight font-bold text-gray-900 dark:text-white;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-white/10;
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-white/20;
+  }
+}
