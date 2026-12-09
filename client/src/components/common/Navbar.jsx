@@ -1,479 +1,193 @@
-// src/components/common/Navbar.jsx
-
-import React from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { LuSun, LuMoon } from "react-icons/lu";
 
-export default function AppNavbar({ isOpen, isLoggedIn }) {
+const MotionDiv = motion.div;
+const MotionButton = motion.button;
+
+export default function AppNavbar({ isLoggedIn }) {
   const { user, logout } = useAuth();
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
   const location = useLocation();
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const dropdownRef = useRef(null);
 
-  const [isProfileOpen, setIsProfileOpen] = React.useState(false);
-  const dropdownRef = React.useRef(null);
-
-  React.useEffect(() => {
+  useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsProfileOpen(false);
       }
     };
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const getPageTitle = (pathname) => {
-    const segments = pathname.split('/').filter(Boolean);
-    if (segments.length === 0) return 'Dashboard';
+    const segments = pathname.split("/").filter(Boolean);
+    if (segments.length === 0) return "Dashboard";
 
     const lastSegment = segments[segments.length - 1];
     const titleMap = {
-      'dashboard': 'Dashboard',
-      'results': 'Results',
-      'notices': 'Notices',
-      'profile': 'Profile',
-      'upload': 'Upload Results',
-      'students': 'Manage Students',
-      'faculty': 'Manage Faculty',
-      'review-results': 'Review Results',
+      dashboard: "Dashboard",
+      results: "Results",
+      notices: "Notices",
+      profile: "Profile",
+      upload: "Upload Results",
+      students: "Manage Students",
+      faculty: "Manage Faculty",
+      "review-results": "Review Results",
     };
 
-    if (titleMap[lastSegment]) return titleMap[lastSegment];
-
-    return lastSegment.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    return titleMap[lastSegment] || lastSegment
+      .split("-")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
   };
-
-  const pageTitle = getPageTitle(location.pathname);
 
   const handleLogout = () => {
     logout();
     navigate("/login", { replace: true });
+    setIsProfileOpen(false);
   };
 
+  const pageTitle = getPageTitle(location.pathname);
+  const dashboardPath = `/${user?.role || "student"}/dashboard`;
+
   return (
-    <nav className="fixed top-4 right-4 z-50 w-max">
-      {/* ───────────────── NAVBAR CONTAINER ──────────────── */}
-      <div
-        className="
-          relative
-          h-[56px]
-          px-3
-          flex items-center gap-3
-          rounded-l-full rounded-r-2xl
-          border border-gray-200/[0.2] dark:border-white/[0.10]
-          bg-white/80 dark:bg-[#0f1115]/85
-          backdrop-blur-3xl
-          shadow-[0_10px_40px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.5)]
-          transition-all duration-500
-        "
-      >
-        {/* Metallic Overlay */}
-        <div
-          className="
-            absolute inset-0
-            rounded-l-full rounded-r-2xl
-            bg-gradient-to-tr
-            from-white/[0.03]
-            via-transparent
-            to-white/[0.06]
-            pointer-events-none
-          "
-        />
-
-        {/* ───────────────── LOGGED IN ───────────────── */}
-        <AnimatePresence mode="wait">
+    <nav
+      aria-label="Account and page navigation"
+      className="fixed right-3 top-3 z-30 w-[calc(100%-1.5rem)] sm:w-auto"
+    >
+      <div className="flex min-h-14 items-center justify-between gap-2 rounded-2xl border border-slate-200/90 bg-white/95 p-2 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-[#11151c]/95 dark:shadow-black/25 sm:justify-start">
+        <AnimatePresence mode="wait" initial={false}>
           {isLoggedIn ? (
-            <motion.div
+            <MotionDiv
               key="logged-in"
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              className="relative z-10 flex items-center gap-3"
+              exit={{ opacity: 0, y: -4 }}
+              className="flex min-w-0 flex-1 items-center justify-between gap-2 sm:flex-initial"
             >
-              {/* ───────────────── PAGE TITLE ───────────────── */}
-              <motion.div
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Link
-                  to={location.pathname.startsWith(`/${user?.role}`) ? location.pathname : `/${user?.role}/dashboard`}
-                  className="
-                    group relative overflow-hidden
-                    h-11 px-6
-                    flex items-center justify-center
-                    rounded-xl
-                    border border-gray-200 dark:border-white/[0.12]
-                    bg-gradient-to-b
-                    from-white dark:from-[#1b1b1b]
-                    via-gray-50 dark:via-[#111111]
-                    to-gray-100 dark:to-[#090909]
-                    shadow-[0_5px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_5px_20px_rgba(0,0,0,0.45)]
-                    transition-all duration-500
-                    hover:border-gray-300 dark:hover:border-white/[0.22]
-                  "
-                >
-                  {/* Shine */}
-                  <div
-                    className="
-                      absolute inset-0
-                      translate-x-[-100%]
-                      bg-gradient-to-r
-                      from-transparent
-                      via-white/[0.8] dark:via-white/[0.08]
-                      to-transparent
-                      transition-transform duration-1000
-                      group-hover:translate-x-[100%]
-                    "
-                  />
-
-                  <span
-                    className="
-                      relative z-10
-                      text-[10px]
-                      font-black
-                      uppercase
-                      tracking-[0.25em]
-                      text-gray-600 dark:text-white/75
-                      transition-colors
-                      group-hover:text-gray-900 dark:group-hover:text-white
-                    "
-                  >
-                    {pageTitle}
-                  </span>
-                </Link>
-              </motion.div>
-
-              {/* ───────────────── THEME TOGGLE ───────────────── */}
-              <motion.button
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={toggleTheme}
-                className="
-                  w-10 h-10
-                  flex items-center justify-center
-                  rounded-xl
-                  border border-gray-200/[0.2] dark:border-white/[0.10]
-                  bg-gray-100/50 dark:bg-white/[0.04]
-                  text-gray-600 dark:text-white/60
-                  hover:bg-gray-200/50 dark:hover:bg-white/[0.08]
-                  transition-all duration-300
-                "
-              >
-                {isDark ? <LuSun size={18} /> : <LuMoon size={18} />}
-              </motion.button>
-
-              {/* ───────────────── PROFILE ───────────────── */}
-              <div className="relative" ref={dropdownRef}>
-                <motion.button
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => setIsProfileOpen(!isProfileOpen)}
-                  className="
-                    group relative
-                    flex items-center
-                    h-12
-                    pl-3 pr-2.5
-                    rounded-2xl
-                    border border-gray-200/[0.2] dark:border-white/[0.10]
-                    bg-gray-100/50 dark:bg-white/[0.04]
-                    backdrop-blur-2xl
-                    shadow-[0_5px_25px_rgba(0,0,0,0.1)] dark:shadow-[0_5px_25px_rgba(0,0,0,0.4)]
-                    hover:border-gray-300/40 dark:hover:border-white/[0.18]
-                    hover:bg-gray-200/50 dark:hover:bg-white/[0.06]
-                    transition-all duration-500
-                  "
-                >
-                  {/* Metallic shine */}
-                  <div
-                    className="
-                      absolute inset-0
-                      rounded-2xl
-                      bg-gradient-to-tr
-                      from-transparent
-                      via-white/[0.03]
-                      to-transparent
-                      pointer-events-none
-                    "
-                  />
-
-                  {/* USER TEXT */}
-                  <div className="hidden sm:flex flex-col items-end mr-3">
-                    <span
-                      className="
-                        text-[11px]
-                        font-bold
-                        tracking-tight
-                        text-gray-900 dark:text-white
-                        leading-none
-                      "
-                    >
-                      {user?.name || "User"}
-                    </span>
-
-                    <span
-                      className="
-                        mt-1
-                        text-[8px]
-                        uppercase
-                        tracking-[0.18em]
-                        text-gray-500 dark:text-white/35
-                        font-semibold
-                      "
-                    >
-                      {user?.role || "student"}
-                    </span>
-                  </div>
-
-                  {/* AVATAR */}
-                  <div
-                    className="
-                      relative
-                      w-9 h-9
-                      rounded-xl
-                      border border-gray-200/30 dark:border-white/[0.12]
-                      bg-gradient-to-br
-                      from-gray-100 to-gray-200 dark:from-white/[0.10] dark:to-white/[0.03]
-                      flex items-center justify-center
-                      shadow-inner
-                      overflow-hidden
-                    "
-                  >
-                    <span
-                      className="
-                        text-[11px]
-                        font-black
-                        text-gray-600 dark:text-white/70
-                      "
-                    >
-                      {(user?.name || user?.email || "U")
-                        .charAt(0)
-                        .toUpperCase()}
-                    </span>
-
-                    <div
-                      className="
-                        absolute inset-0
-                        bg-gradient-to-tr
-                        from-transparent
-                        via-white/[0.05]
-                        to-transparent
-                      "
-                    />
-                  </div>
-
-                  {/* SAFE DROPDOWN ARROW */}
-                  <span
-                    className={`
-                      ml-2 text-[10px]
-                      text-gray-400 dark:text-white/25
-                      transition-all duration-500
-                      ${isProfileOpen ? "rotate-180 text-gray-700 dark:text-white/70" : ""}
-                    `}
-                  >
-                    ▼
-                  </span>
-                </motion.button>
-
-                {/* ───────────────── DROPDOWN ───────────────── */}
-                <AnimatePresence>
-                  {isProfileOpen && (
-                    <motion.div
-                      initial={{
-                        opacity: 0,
-                        y: 12,
-                        scale: 0.96,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                        scale: 1,
-                      }}
-                      exit={{
-                        opacity: 0,
-                        y: 10,
-                        scale: 0.96,
-                      }}
-                      transition={{
-                        duration: 0.25,
-                      }}
-                      className="
-                        absolute right-0 mt-3
-                        w-64
-                        rounded-2xl
-                        border border-gray-200/50 dark:border-white/[0.10]
-                        bg-white dark:bg-[#0d0d0d]/95
-                        backdrop-blur-3xl
-                        shadow-[0_10px_50px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_50px_rgba(0,0,0,0.55)]
-                        overflow-hidden
-                        p-2
-                      "
-                    >
-                      {/* HEADER */}
-                      <div
-                        className="
-                          px-4 py-4
-                          border-b border-white/[0.05]
-                        "
-                      >
-                        <p
-                          className="
-                            text-[9px]
-                            uppercase
-                            tracking-[0.25em]
-                            text-gray-400 dark:text-white/25
-                            font-bold
-                            mb-2
-                          "
-                        >
-                          Account
-                        </p>
-
-                        <p className="text-sm text-gray-900 dark:text-white truncate">
-                          {user?.email}
-                        </p>
-                      </div>
-
-                      {/* PROFILE */}
-                      <button
-                        onClick={() => {
-                          setIsProfileOpen(false);
-                          navigate(`/${user?.role || "student"}/profile`);
-                        }}
-                        className="
-                          w-full flex items-center gap-3
-                          rounded-xl
-                          px-3 py-3
-                          text-sm text-gray-600 dark:text-white/65
-                          hover:text-gray-900 dark:hover:text-white
-                          hover:bg-gray-100 dark:hover:bg-white/[0.04]
-                          transition-all
-                        "
-                      >
-                        <span className="text-gray-400 dark:text-white/35 text-sm">👤</span>
-
-                        <span>View Profile</span>
-                      </button>
-
-                      {/* LOGOUT */}
-                      <button
-                        type="button"
-                        onClick={handleLogout}
-                        className="
-                          mt-1
-                          w-full flex items-center justify-between
-                          rounded-xl
-                          px-3 py-3
-                          text-[11px]
-                          uppercase
-                          tracking-[0.18em]
-                          font-bold
-                          text-gray-600 dark:text-white/65
-                          hover:text-gray-900 dark:hover:text-white
-                          hover:bg-gray-100 dark:hover:bg-white/[0.04]
-                          transition-all
-                        "
-                      >
-                        <span>Logout</span>
-
-                        <div
-                          className="
-                            w-2 h-2 rounded-full
-                            bg-gray-400 dark:bg-white/40
-                            shadow-[0_0_10px_rgba(156,163,175,0.3)]
-                          "
-                        />
-                      </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            </motion.div>
-          ) : (
-            /* ───────────────── NOT LOGGED IN ───────────────── */
-            <motion.div
-              key="not-logged-in"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              className="relative z-10 flex items-center gap-3"
-            >
-              {/* SIGN IN */}
               <Link
-                to="/login"
-                className="
-                  h-11 px-6
-                  rounded-xl
-                  border border-white/[0.10]
-                  bg-white/[0.04]
-                  flex items-center justify-center
-                  text-[10px]
-                  uppercase
-                  tracking-[0.22em]
-                  font-bold
-                  text-white/65
-                  hover:text-white
-                  hover:bg-white/[0.06]
-                  transition-all duration-300
-                "
+                to={location.pathname.startsWith(`/${user?.role}`)
+                  ? location.pathname
+                  : dashboardPath}
+                className="flex h-10 min-w-0 items-center rounded-xl px-3 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 dark:text-slate-100 dark:hover:bg-white/[0.06] sm:px-4"
               >
-                Sign In
+                <span className="truncate">{pageTitle}</span>
               </Link>
 
-              {/* SIGN UP */}
-              <motion.div
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <Link
-                  to="/signup"
-                  className="
-                    group relative overflow-hidden
-                    h-11 px-7
-                    rounded-xl
-                    border border-white/[0.12]
-                    bg-gradient-to-b
-                    from-[#1c1c1c]
-                    via-[#121212]
-                    to-[#0b0b0b]
-                    flex items-center justify-center
-                    shadow-[0_5px_20px_rgba(0,0,0,0.5)]
-                    hover:border-white/[0.22]
-                    transition-all duration-500
-                  "
+              <div className="flex shrink-0 items-center gap-2">
+                <MotionButton
+                  type="button"
+                  whileTap={{ scale: 0.94 }}
+                  onClick={toggleTheme}
+                  aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-white"
                 >
-                  {/* Shine */}
-                  <div
-                    className="
-                      absolute inset-0
-                      translate-x-[-100%]
-                      bg-gradient-to-r
-                      from-transparent
-                      via-white/[0.08]
-                      to-transparent
-                      transition-transform duration-1000
-                      group-hover:translate-x-[100%]
-                    "
-                  />
+                  {isDark ? <LuSun size={18} /> : <LuMoon size={18} />}
+                </MotionButton>
 
-                  <span
-                    className="
-                      relative z-10
-                      text-[10px]
-                      uppercase
-                      tracking-[0.25em]
-                      font-black
-                      text-white
-                    "
+                <div className="relative" ref={dropdownRef}>
+                  <MotionButton
+                    type="button"
+                    whileTap={{ scale: 0.98 }}
+                    onClick={() => setIsProfileOpen((open) => !open)}
+                    aria-expanded={isProfileOpen}
+                    aria-haspopup="menu"
+                    aria-label="Open account menu"
+                    className="flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-1.5 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-white/10 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] sm:gap-3 sm:pl-3"
                   >
-                    Sign Up
-                  </span>
-                </Link>
-              </motion.div>
-            </motion.div>
+                    <span className="hidden max-w-32 flex-col items-end sm:flex">
+                      <span className="max-w-full truncate text-xs font-semibold text-slate-800 dark:text-slate-100">
+                        {user?.name || "User"}
+                      </span>
+                      <span className="mt-0.5 text-[10px] capitalize text-slate-500 dark:text-slate-400">
+                        {user?.role || "student"}
+                      </span>
+                    </span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-200">
+                      {(user?.name || user?.email || "U").charAt(0).toUpperCase()}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`hidden pr-1 text-[10px] text-slate-400 transition-transform sm:block ${
+                        isProfileOpen ? "rotate-180" : ""
+                      }`}
+                    >
+                      ▼
+                    </span>
+                  </MotionButton>
+
+                  <AnimatePresence>
+                    {isProfileOpen && (
+                      <MotionDiv
+                        role="menu"
+                        initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                        transition={{ duration: 0.16 }}
+                        className="absolute right-0 mt-2 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 dark:border-white/10 dark:bg-[#151a22] dark:shadow-black/40"
+                      >
+                        <div className="border-b border-slate-100 px-3 py-3 dark:border-white/[0.07]">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">
+                            Signed in as
+                          </p>
+                          <p className="mt-1 truncate text-sm font-medium text-slate-800 dark:text-slate-100">
+                            {user?.email || user?.name || "User"}
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={() => {
+                            setIsProfileOpen(false);
+                            navigate(`/${user?.role || "student"}/profile`);
+                          }}
+                          className="mt-2 flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+                        >
+                          View profile
+                        </button>
+                        <button
+                          type="button"
+                          role="menuitem"
+                          onClick={handleLogout}
+                          className="mt-1 flex w-full items-center rounded-lg px-3 py-2.5 text-left text-sm font-medium text-rose-600 transition-colors hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:text-rose-300 dark:hover:bg-rose-400/10"
+                        >
+                          Log out
+                        </button>
+                      </MotionDiv>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+            </MotionDiv>
+          ) : (
+            <MotionDiv
+              key="logged-out"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              className="ml-auto flex items-center gap-2"
+            >
+              <Link
+                to="/login"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
+              >
+                Sign in
+              </Link>
+              <Link
+                to="/signup"
+                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-600/20 transition-colors hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#11151c]"
+              >
+                Sign up
+              </Link>
+            </MotionDiv>
           )}
         </AnimatePresence>
       </div>

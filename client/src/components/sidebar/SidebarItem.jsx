@@ -1,119 +1,55 @@
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
+const MotionDiv = motion.div;
+const MotionSpan = motion.span;
+
 export default function SidebarItem({ item, isOpen }) {
   const location = useLocation();
-  const active = location.pathname === item.path;
+  const active =
+    location.pathname === item.path ||
+    location.pathname.startsWith(`${item.path}/`);
 
   return (
-    <Link to={item.path}>
-      <motion.div
+    <Link
+      to={item.path}
+      aria-label={item.label}
+      aria-current={active ? "page" : undefined}
+      title={isOpen ? undefined : item.label}
+      className="block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#10141b]"
+    >
+      <MotionDiv
         layout
-        whileHover={{
-          scale: 1.02,
-          x: isOpen ? 4 : 0,
-        }}
-        whileTap={{
-          scale: 0.98,
-        }}
-        className={`
-          relative flex items-center w-full p-3 rounded-2xl group overflow-hidden transition-all duration-300
-          ${isOpen ? "gap-4" : "justify-center"}
-          ${active
-            ? "border border-gray-200 dark:border-white/[0.12] shadow-sm dark:shadow-[inset_0_0_10px_rgba(30, 30, 30, 1)] bg-gray-50 dark:bg-white/[0.05]"
-            : "hover:bg-gray-100 dark:hover:bg-white/[0.03] border border-transparent"
-          }
-        `}
+        whileHover={{ x: isOpen ? 2 : 0 }}
+        whileTap={{ scale: 0.98 }}
+        className={`group relative flex w-full items-center overflow-hidden rounded-xl border px-2.5 py-2 transition-colors duration-200 ${
+          isOpen ? "gap-3" : "justify-center"
+        } ${
+          active
+            ? "border-indigo-100 bg-indigo-50 text-indigo-700 dark:border-indigo-400/20 dark:bg-indigo-400/10 dark:text-indigo-200"
+            : "border-transparent text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white"
+        }`}
       >
-        {/* ICON */}
-        <motion.div
-          layout
-          className={`
-            relative flex items-center justify-center
-            w-10 h-10 min-w-[40px]
-            rounded-xl p-[1.5px]
-            overflow-hidden
-            transition-all duration-300
-            ${active
-              ? "bg-gradient-to-br from-gray-200 via-gray-400 to-gray-600 shadow-[0_0_15px_rgba(0,0,0,0.1)] dark:shadow-[0_0_15px_rgba(30, 30, 30, 1)]"
-              : "bg-gray-100 dark:bg-white/[0.08] group-hover:bg-gray-200 dark:group-hover:bg-white/[0.15]"
-            }
-          `}
-        >
-          <div className={`
-            w-full h-full flex items-center justify-center rounded-[10px]
-            transition-colors duration-300
-            ${active ? "bg-white dark:bg-[#202020] text-gray-900 dark:text-white" : "bg-white dark:bg-[#202020] text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"}
-          `}>
-            <span className="text-xl flex items-center justify-center leading-none">
-              {item.icon}
-            </span>
-          </div>
-        </motion.div>
-
-        {/* LABEL */}
+        {active && <span className="absolute inset-y-2 left-0 w-0.5 rounded-r-full bg-indigo-600 dark:bg-indigo-300" />}
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-lg transition-colors ${
+          active ? "bg-white text-indigo-700 shadow-sm dark:bg-white/[0.08] dark:text-indigo-100" : "bg-slate-100 dark:bg-white/[0.04]"
+        }`} aria-hidden="true">
+          {item.icon}
+        </span>
         <AnimatePresence mode="popLayout" initial={false}>
           {isOpen && (
-            <motion.span
-              layout
-              initial={{
-                opacity: 0,
-                x: -10,
-                width: 0,
-              }}
-              animate={{
-                opacity: 1,
-                x: 0,
-                width: "auto",
-              }}
-              exit={{
-                opacity: 0,
-                x: -10,
-                width: 0,
-              }}
-              className={`
-                font-medium text-[13px]
-                tracking-wide whitespace-nowrap overflow-hidden
-                ${active
-                  ? "text-gray-900 dark:text-white"
-                  : "text-gray-500 dark:text-white/60 group-hover:text-gray-900 dark:group-hover:text-white/90"
-                }
-              `}
+            <MotionSpan
+              initial={{ opacity: 0, x: -6 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -6 }}
+              className="truncate text-[13px] font-semibold"
             >
               {item.label}
-            </motion.span>
+            </MotionSpan>
           )}
         </AnimatePresence>
-
-        {/* ACTIVE DOT */}
-        <AnimatePresence>
-          {active && isOpen && (
-            <motion.div
-              layout
-              initial={{
-                opacity: 0,
-                scale: 0,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              exit={{
-                opacity: 0,
-                scale: 0,
-              }}
-              className="
-                ml-auto
-                w-1.5 h-1.5
-                rounded-full
-                bg-gray-900 dark:bg-white
-                shadow-[0_0_8px_rgba(0,0,0,0.2)] dark:shadow-[0_0_8px_rgba(255,255,255,0.8)]
-                shrink-0
-              "
-            />
-          )}
-        </AnimatePresence>
-      </motion.div>
+        {active && isOpen && <span className="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-600 dark:bg-indigo-300" />}
+      </MotionDiv>
     </Link>
   );
 }

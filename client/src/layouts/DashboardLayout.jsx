@@ -1,22 +1,36 @@
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+
+const MotionMain = motion.main;
 
 export default function DashboardLayout({ children, isOpen }) {
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 768px)");
+    const updateViewport = () => setIsDesktop(mediaQuery.matches);
+
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
+
   return (
-    <div className="flex">
-      <motion.div
+    <div className="min-h-screen">
+      <MotionMain
         initial={false}
         animate={{
-          marginLeft: isOpen ? 280 : 88,
+          marginLeft: isDesktop ? (isOpen ? 264 : 76) : 0,
         }}
         transition={{
           type: "tween",
           ease: [0.22, 1, 0.36, 1],
-          duration: 0.3,
+          duration: 0.25,
         }}
-        className="flex-1 min-h-screen bg-[#f8f9fa] dark:bg-[#0b0b0b] text-gray-900 dark:text-white overflow-hidden relative"
+        className="min-h-screen min-w-0 bg-slate-50 text-slate-900 dark:bg-[#0b0b0b] dark:text-white relative"
       >
-        <div className="h-full w-full">{children}</div>
-      </motion.div>
+        <div className="min-h-screen w-full">{children}</div>
+      </MotionMain>
     </div>
   );
 }
