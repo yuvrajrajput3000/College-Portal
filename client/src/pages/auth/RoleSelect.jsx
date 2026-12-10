@@ -48,7 +48,7 @@ const roles = [
 
 const C = {
   indigo: {
-    idle:     "border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/60 dark:border-slate-800 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/10",
+    idle:     "border-slate-200/90 bg-white/80 hover:border-indigo-300 hover:bg-indigo-50/60 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/10",
     active:   "border-indigo-500 bg-indigo-50 ring-2 ring-indigo-200 dark:border-indigo-400 dark:bg-indigo-500/15 dark:ring-indigo-500/30",
     icon:     "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300",
     tag:      "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300",
@@ -56,7 +56,7 @@ const C = {
     check:    "bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300",
   },
   emerald: {
-    idle:     "border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/60 dark:border-slate-800 dark:hover:border-emerald-500/40 dark:hover:bg-emerald-500/10",
+    idle:     "border-slate-200/90 bg-white/80 hover:border-emerald-300 hover:bg-emerald-50/60 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-emerald-500/40 dark:hover:bg-emerald-500/10",
     active:   "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200 dark:border-emerald-400 dark:bg-emerald-500/15 dark:ring-emerald-500/30",
     icon:     "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
     tag:      "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
@@ -64,7 +64,7 @@ const C = {
     check:    "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
   },
   rose: {
-    idle:     "border-slate-200 hover:border-rose-300 hover:bg-rose-50/60 dark:border-slate-800 dark:hover:border-rose-500/40 dark:hover:bg-rose-500/10",
+    idle:     "border-slate-200/90 bg-white/80 hover:border-rose-300 hover:bg-rose-50/60 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-rose-500/40 dark:hover:bg-rose-500/10",
     active:   "border-rose-500 bg-rose-50 ring-2 ring-rose-200 dark:border-rose-400 dark:bg-rose-500/15 dark:ring-rose-500/30",
     icon:     "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300",
     tag:      "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300",
@@ -108,16 +108,18 @@ export default function RoleSelect() {
 };
 
   return (
-    <section className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12 dark:bg-[#0b1120]">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-10 dark:bg-[#080b10] sm:px-6 sm:py-14">
+      <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-indigo-400/10 blur-3xl dark:bg-indigo-500/10" />
+      <div className="pointer-events-none absolute -bottom-36 -left-24 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl dark:bg-sky-500/10" />
       <motion.div
-        className="w-full max-w-lg"
+        className="relative w-full max-w-5xl"
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.38, ease: "easeOut" }}
       >
         {/* Header */}
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-md dark:bg-slate-900">
+        <div className="mb-9 text-center sm:mb-10">
+          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 text-slate-700 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.6}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z" />
             </svg>
@@ -125,7 +127,7 @@ export default function RoleSelect() {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
             Who are you today?
           </h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate-500 dark:text-slate-400">
             Welcome,{" "}
             <span className="font-semibold text-slate-700 dark:text-slate-200">
               {user?.name || user?.fullName || "there"}
@@ -136,7 +138,7 @@ export default function RoleSelect() {
 
         {/* Role cards */}
         <motion.div
-          className="space-y-3"
+          className="grid gap-4 md:grid-cols-3"
           variants={containerVariants}
           initial="hidden"
           animate="show"
@@ -149,51 +151,49 @@ export default function RoleSelect() {
               <motion.button
                 key={role.id}
                 variants={cardVariants}
-                whileHover={{ scale: 1.015, transition: { duration: 0.16 } }}
-                whileTap={{ scale: 0.985 }}
+                whileHover={{ y: -3, transition: { duration: 0.16 } }}
+                whileTap={{ scale: 0.99 }}
                 onClick={() => setSelected(role.id)}
-                className={`group w-full rounded-2xl border p-5 text-left transition-all duration-200 focus:outline-none ${
+                className={`group flex h-full w-full rounded-2xl border p-5 text-left shadow-sm transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400/60 sm:p-6 ${
                   isSelected ? c.active : c.idle
                 }`}
               >
-                <div className="flex items-start gap-4">
+                <div className="flex w-full items-start gap-4">
                   {/* Icon */}
-                  <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors ${c.icon}`}>
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl transition-colors ${c.icon}`}>
                     {role.icon}
                   </div>
 
                   {/* Body */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2">
                       <p className="font-semibold text-slate-900 dark:text-white">
                         {role.label}
                       </p>
-                      <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${c.tag}`}>
-                        {role.tag}
-                      </span>
+                      <AnimatePresence>
+                        {isSelected && (
+                          <motion.div
+                            key="check"
+                            initial={{ scale: 0, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0, opacity: 0 }}
+                            transition={{ type: "spring", stiffness: 420, damping: 22 }}
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${c.check}`}
+                          >
+                            <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                            </svg>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
                     </div>
-                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    <span className={`mt-2 inline-flex rounded-full px-2.5 py-1 text-[11px] font-medium ${c.tag}`}>
+                      {role.tag}
+                    </span>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                       {role.description}
                     </p>
                   </div>
-
-                  {/* Animated check */}
-                  <AnimatePresence>
-                    {isSelected && (
-                      <motion.div
-                        key="check"
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0, opacity: 0 }}
-                        transition={{ type: "spring", stiffness: 420, damping: 22 }}
-                        className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${c.check}`}
-                      >
-                        <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
                 </div>
               </motion.button>
             );
@@ -209,12 +209,12 @@ export default function RoleSelect() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               transition={{ type: "spring", stiffness: 300, damping: 24 }}
-              className="mt-5"
+              className="mx-auto mt-6 max-w-md"
             >
               <button
                 onClick={handleContinue}
                 disabled={loading}
-                className={`flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-sm font-semibold text-white shadow-sm transition-all focus:outline-none disabled:opacity-60 ${chosenColor.btn}`}
+                className={`flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold text-white shadow-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-50 disabled:opacity-60 dark:focus-visible:ring-offset-[#080b10] ${chosenColor.btn}`}
               >
                 {loading ? (
                   <>
@@ -238,7 +238,7 @@ export default function RoleSelect() {
         </AnimatePresence>
 
         {/* Switch account */}
-        <p className="mt-6 text-center text-sm text-slate-400 dark:text-slate-500">
+        <p className="mt-8 text-center text-sm text-slate-400 dark:text-slate-500">
           Not you?{" "}
           <button
             onClick={() => navigate("/login")}

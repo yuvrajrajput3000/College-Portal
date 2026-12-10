@@ -51,58 +51,53 @@ export default function ForgotPassword() {
   };
 
   return (
-    // ✅ Solid bg — no backdrop-blur for fast paint
-    <section className="min-h-screen flex items-center justify-center
-      bg-gray-50 dark:bg-gray-950
-      px-6 transition-colors duration-300"
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden
+      bg-slate-50 px-4 py-10 transition-colors duration-300 dark:bg-[#080b10] sm:px-6 sm:py-14"
     >
-      {/* ❌ Removed duplicate theme toggle */}
+      <div className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-indigo-400/10 blur-3xl dark:bg-indigo-500/10" />
+      <div className="pointer-events-none absolute -bottom-36 -left-24 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl dark:bg-sky-500/10" />
 
-      <div className="w-full max-w-md rounded-2xl shadow-lg p-8 space-y-6
-        bg-white dark:bg-gray-900
-        border border-gray-200 dark:border-gray-800
-        transition-colors duration-300"
-        style={{ willChange: "transform" }}
+      <div className="relative w-full max-w-lg rounded-3xl border border-slate-200/80 bg-white/90 p-6 shadow-xl shadow-slate-900/[0.06] backdrop-blur-sm transition-colors duration-300 dark:border-white/10 dark:bg-slate-900/90 dark:shadow-black/25 sm:p-9"
       >
 
         {/* ── Back Button ── */}
         <button
           onClick={() => navigate("/login")}
-          className="flex items-center gap-1.5 text-sm
-            text-gray-400 hover:text-gray-700 dark:hover:text-white
-            transition-colors duration-200"
+          className="mb-7 inline-flex items-center gap-2 rounded-md text-sm
+            text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white
+            transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50"
         >
-          ← Back to Login
+          <span aria-hidden="true">←</span> Back to Login
         </button>
 
         {/* ── Step Indicator ── */}
-        <div className="flex items-center gap-2">
+        <div className="mb-7 flex items-center gap-2">
           {[1, 2].map((s) => (
             <div key={s} className="flex items-center gap-2">
-              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors duration-300
+              <div className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold transition-colors duration-300
                 ${step >= s
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-200 dark:bg-gray-700 text-gray-400"
+                  ? "bg-indigo-600 text-white dark:bg-indigo-500"
+                  : "bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500"
                 }`}
               >
                 {step > s ? "✓" : s}
               </div>
               {s < 2 && (
                 <div className={`h-0.5 w-8 rounded transition-colors duration-300
-                  ${step > s ? "bg-blue-500" : "bg-gray-200 dark:bg-gray-700"}`}
+                  ${step > s ? "bg-indigo-500" : "bg-slate-200 dark:bg-slate-700"}`}
                 />
               )}
             </div>
           ))}
-          <span className="text-xs text-gray-400 dark:text-gray-500 ml-2">
+          <span className="ml-2 text-xs font-medium text-slate-500 dark:text-slate-400">
             {step === 1 ? "Enter email" : "Reset password"}
           </span>
         </div>
 
-        <h1 className="text-2xl font-bold text-gray-800 dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
           {step === 1 ? "Forgot Password?" : "Set New Password"}
         </h1>
-        <p className="text-sm text-gray-500 dark:text-gray-400 -mt-4">
+        <p className="mt-3 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
            {step === 1
              ? "Enter your registered email and we'll send a reset OTP."
              : `Reset OTP sent to ${email}. Enter it with your new password.`
@@ -110,42 +105,38 @@ export default function ForgotPassword() {
         </p>
 
         {message && (
-          <p className="text-sm text-green-600 dark:text-green-400
-            bg-green-50 dark:bg-green-500/10
-            border border-green-200 dark:border-green-500/30
-            rounded-lg px-4 py-2.5 text-center">
+          <p className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3
+            text-center text-sm text-emerald-700 dark:border-emerald-500/30
+            dark:bg-emerald-500/10 dark:text-emerald-300">
             {message}
           </p>
         )}
         {error && (
-          <p className="text-sm text-red-500 dark:text-red-400
-            bg-red-50 dark:bg-red-500/10
-            border border-red-200 dark:border-red-500/30
-            rounded-lg px-4 py-2.5 text-center">
+          <p className="mt-6 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3
+            text-center text-sm text-rose-700 dark:border-rose-500/30
+            dark:bg-rose-500/10 dark:text-rose-300">
             {error}
           </p>
         )}
 
         {step === 1 && (
-          <form onSubmit={handleSendLink} className="space-y-5">
+          <form onSubmit={handleSendLink} className="mt-7 space-y-5">
             <div className="space-y-1.5">
-              <label className="text-sm text-gray-600 dark:text-gray-300">Email address</label>
+              <label className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300">Email address</label>
               <input
                 type="email" placeholder="name@college.com"
                 value={email} onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full px-4 py-3 rounded-xl text-sm
-                  bg-gray-50 dark:bg-gray-800
-                  border border-gray-200 dark:border-gray-700
-                  text-gray-800 dark:text-white
-                  placeholder-gray-400 dark:placeholder-gray-500
-                  focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3.5 text-sm
+                  text-slate-900 placeholder:text-slate-400 transition
+                  focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15
+                  dark:border-white/10 dark:bg-white/[0.035] dark:text-white dark:placeholder:text-slate-500"
               />
             </div>
             <button type="submit" disabled={isLoading}
-              className="w-full py-3 rounded-xl font-semibold text-white
-                bg-gradient-to-r from-blue-500 to-indigo-600
-                hover:opacity-90 disabled:opacity-50 transition-all shadow-md"
+              className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3.5
+                font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all
+                hover:brightness-105 disabled:opacity-50"
             >
               {isLoading ? "Sending..." : "Send Reset Link"}
             </button>
@@ -153,47 +144,43 @@ export default function ForgotPassword() {
         )}
 
         {step === 2 && (
-          <form onSubmit={handleResetPassword} className="space-y-5">
+          <form onSubmit={handleResetPassword} className="mt-7 space-y-5">
             <div className="space-y-1.5">
-              <label className="text-sm text-gray-600 dark:text-gray-300">Verification OTP</label>
+              <label className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300">Verification OTP</label>
               <input
                 type="text" inputMode="numeric" placeholder="6-digit OTP"
                 value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 required minLength={6} maxLength={6}
-                className="w-full px-4 py-3 rounded-xl text-sm
-                  bg-gray-50 dark:bg-gray-800
-                  border border-gray-200 dark:border-gray-700
-                  text-gray-800 dark:text-white
-                  placeholder-gray-400 dark:placeholder-gray-500
-                  focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3.5 text-sm
+                  text-slate-900 placeholder:text-slate-400 transition
+                  focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15
+                  dark:border-white/10 dark:bg-white/[0.035] dark:text-white dark:placeholder:text-slate-500"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-sm text-gray-600 dark:text-gray-300">New Password</label>
+              <label className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-600 dark:text-slate-300">New Password</label>
               <input
                 type="password" placeholder="Min. 8 characters"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 required minLength={8}
-                className="w-full px-4 py-3 rounded-xl text-sm
-                  bg-gray-50 dark:bg-gray-800
-                  border border-gray-200 dark:border-gray-700
-                  text-gray-800 dark:text-white
-                  placeholder-gray-400 dark:placeholder-gray-500
-                  focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3.5 text-sm
+                  text-slate-900 placeholder:text-slate-400 transition
+                  focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/15
+                  dark:border-white/10 dark:bg-white/[0.035] dark:text-white dark:placeholder:text-slate-500"
               />
             </div>
             <button type="submit" disabled={isLoading}
-              className="w-full py-3 rounded-xl font-semibold text-white
-                bg-gradient-to-r from-blue-500 to-indigo-600
-                hover:opacity-90 disabled:opacity-50 transition-all shadow-md"
+              className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3.5
+                font-semibold text-white shadow-lg shadow-indigo-600/20 transition-all
+                hover:brightness-105 disabled:opacity-50"
             >
               {isLoading ? "Resetting..." : "Reset Password"}
             </button>
             <button type="button"
               onClick={() => { setStep(1); setMessage(""); setError(""); }}
-              className="w-full text-sm text-gray-400 hover:text-gray-600
-                dark:hover:text-gray-300 transition-colors"
+              className="w-full text-sm text-slate-500 transition-colors
+                hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
             >
               ← Try a different email
             </button>

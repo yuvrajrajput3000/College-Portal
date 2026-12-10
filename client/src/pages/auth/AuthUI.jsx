@@ -264,7 +264,7 @@ export function AnimatedBorder({ children, variant = "multicolor" }) {
 export function AuthPageLayout({ children, showMarquee = false, borderVariant = "multicolor" }) {
   const { isDark } = useTheme();
   return (
-    <div className="flex min-h-screen w-full bg-[#f8f9fa] dark:bg-[#0b0b0b]">
+    <div className="flex min-h-screen w-full bg-[#f8f9fa] dark:bg-[#080b10]">
       {/* LEFT MARQUEE PANEL — sticky to prevent scrolling out of view */}
       {showMarquee && (
         <div className="hidden lg:block lg:w-[40%] xl:w-[35%] border-r border-gray-200 dark:border-white/[0.08] sticky top-0 h-screen overflow-hidden">
@@ -274,20 +274,20 @@ export function AuthPageLayout({ children, showMarquee = false, borderVariant = 
 
       {/* RIGHT / CENTER SIDE — min-h-screen allows page scrolling if needed, preventing double scrollbars */}
       <div
-        className={`w-full ${showMarquee ? "lg:w-[60%] xl:w-[65%]" : ""} relative flex flex-col items-center justify-center min-h-screen py-8 bg-[#f8f9fa] dark:bg-[#0b0b0b]`}
+        className={`w-full ${showMarquee ? "lg:w-[60%] xl:w-[65%]" : ""} relative flex flex-col items-center justify-center min-h-screen px-4 py-8 sm:px-6 sm:py-12 bg-[#f8f9fa] dark:bg-[#080b10]`}
       >
         {/* DECORATIVE BLOBS */}
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-indigo-500/[0.05] blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] rounded-full bg-gray-400/[0.04] blur-[100px]" />
+        <div className="absolute top-0 right-0 h-[min(70vw,500px)] w-[min(70vw,500px)] rounded-full bg-indigo-500/[0.07] blur-[120px]" />
+        <div className="absolute bottom-0 left-0 h-[min(55vw,300px)] w-[min(55vw,300px)] rounded-full bg-sky-400/[0.04] blur-[100px]" />
 
-        <div className="w-full max-w-[500px] px-4 relative z-20">
+        <div className="relative z-20 w-full max-w-[520px]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
             <AnimatedBorder variant={borderVariant}>
-              <div className="p-5 md:p-6">
+              <div className="p-5 sm:p-7 md:p-8">
                 {children}
               </div>
             </AnimatedBorder>
@@ -299,14 +299,14 @@ export function AuthPageLayout({ children, showMarquee = false, borderVariant = 
 }
 
 /* ─── Shared style tokens ─── */
-export const inputCls = `w-full rounded-[8px]
-  bg-gray-50 dark:bg-white/[0.03]
-  border border-gray-200 dark:border-white/[0.06]
-  px-3 py-2.5 text-[13px] text-gray-900 dark:text-white
+export const inputCls = `w-full rounded-xl
+  bg-gray-50/80 dark:bg-white/[0.035]
+  border border-gray-200 dark:border-white/[0.09]
+  px-4 py-3 text-sm text-gray-900 dark:text-white
   placeholder:text-gray-400 dark:placeholder:text-white/20
-  focus:outline-none
-  focus:border-indigo-500/60 dark:focus:border-indigo-400/40
-  transition`;
+  focus:outline-none focus:ring-2 focus:ring-indigo-500/15
+  focus:border-indigo-500/60 dark:focus:border-indigo-300/50
+  transition duration-200`;
 
 export const labelCls =
-  "text-[10px] uppercase tracking-[0.2em] text-gray-500 dark:text-white/40 font-bold";
+  "text-[11px] uppercase tracking-[0.14em] text-gray-500 dark:text-white/55 font-semibold";

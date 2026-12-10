@@ -118,17 +118,20 @@ export default function LoginForm() {
       <button
         type="button"
         onClick={() => navigate(-1)}
-        className="text-xs text-white/35 hover:text-white transition mb-4"
+        className="inline-flex items-center gap-2 text-sm text-white/45 hover:text-white transition-colors mb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded-md"
       >
-        ← Back
+        <span aria-hidden="true">←</span> Back
       </button>
 
       {/* HEADER */}
-      <div className="text-center mb-4">
-        <h1 className="text-white text-xl font-semibold tracking-tight">
+      <div className="text-center mb-7">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-indigo-200/75">
+          College Portal
+        </p>
+        <h1 className="text-white text-2xl sm:text-[28px] font-semibold tracking-tight">
           {isSignup ? "Create your account" : "Welcome Back"}
         </h1>
-        <p className="text-white/35 text-xs mt-1">
+        <p className="text-white/50 text-sm mt-2 leading-relaxed">
           {isSignup
             ? "Join the future of academic management."
             : "Sign in to access your dashboard."}
@@ -138,10 +141,10 @@ export default function LoginForm() {
       {/* SIGNUP NOTICE */}
       {isSignup && (
         <div
-          className="mb-3 rounded-lg border border-white/[0.06]
-          bg-white/[0.02] px-3 py-1.5 text-center"
+          className="mb-5 rounded-xl border border-white/[0.08]
+          bg-white/[0.035] px-4 py-3 text-center"
         >
-          <p className="text-[10px] text-white/45 leading-relaxed">
+          <p className="text-xs text-white/55 leading-relaxed">
             🔒 Admin accounts are created by the institution only.
             Students &amp; Faculty can register here.
           </p>
@@ -155,9 +158,9 @@ export default function LoginForm() {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mb-3 rounded-lg border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5"
+            className="mb-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3"
           >
-            <p className="text-xs text-emerald-400 text-center">
+            <p className="text-sm text-emerald-300 text-center">
               {locationState?.message || successMessage}
             </p>
           </motion.div>
@@ -171,18 +174,18 @@ export default function LoginForm() {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mb-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-1.5"
+            className="mb-4 rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3"
           >
-            <p className="text-xs text-red-400 text-center">{error}</p>
+            <p className="text-sm text-red-300 text-center">{error}</p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <form className="space-y-2.5" onSubmit={handleSubmit} noValidate>
+      <form className="space-y-5" onSubmit={handleSubmit} noValidate>
 
         {/* ── Full Name — signup only ── */}
         {isSignup && (
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <label className={labelCls}>Full Name</label>
             <input
               name="name" type="text" placeholder="Your Name"
@@ -194,13 +197,13 @@ export default function LoginForm() {
         )}
 
         {/* ── Select Role ── */}
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <label className={labelCls}>Select Role</label>
 
           <div
-            className="relative grid grid-cols-2 p-1 rounded-[10px]
-            border border-white/[0.06]
-            bg-black/40"
+            className="relative grid grid-cols-2 p-1.5 rounded-xl
+            border border-white/[0.09]
+            bg-black/25"
           >
             {formData.role && (
               <motion.div
@@ -215,8 +218,8 @@ export default function LoginForm() {
                   gridColumn: formData.role === "student" ? 1 : 2,
                   gridRow: 1,
                 }}
-                className="rounded-[8px]
-                bg-white/[0.08] border border-white/[0.06]
+                className="rounded-lg
+                bg-white/[0.1] border border-white/[0.08]
                 h-full"
               />
             )}
@@ -227,7 +230,7 @@ export default function LoginForm() {
                 type="button"
                 onClick={() => handleRoleSelect(r.value)}
                 style={{ gridColumn: i + 1, gridRow: 1 }}
-                className={`relative z-10 py-2 text-[13px] rounded-[8px] transition-colors duration-200
+                className={`relative z-10 py-3 text-sm rounded-lg transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30
                 ${
                   formData.role === r.value
                     ? "text-white"
@@ -251,7 +254,7 @@ export default function LoginForm() {
               transition={{ duration: 0.2 }}
               className="overflow-hidden"
             >
-              <div className="space-y-1.5 pt-0.5">
+              <div className="space-y-2 pt-1">
                 <label className={labelCls}>
                   {selectedRole?.idLabel}
                 </label>
@@ -263,7 +266,7 @@ export default function LoginForm() {
                   onChange={handleChange}
                   className={inputCls}
                 />
-                <p className="text-[10px] text-white/25">
+                <p className="text-xs text-white/40">
                   This ID must match your college records.
                 </p>
               </div>
@@ -272,7 +275,7 @@ export default function LoginForm() {
         </AnimatePresence>
 
         {/* ── Email ── */}
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <label className={labelCls}>Email Address</label>
           <input
             name="email" type="email" placeholder="name@college.com"
@@ -282,7 +285,7 @@ export default function LoginForm() {
         </div>
 
         {/* ── Password with show/hide ── */}
-        <div className="space-y-1.5">
+        <div className="space-y-2">
           <label className={labelCls}>Password</label>
           <div className="relative">
             <input
@@ -297,9 +300,9 @@ export default function LoginForm() {
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-3 top-1/2 -translate-y-1/2
-                text-white/30 hover:text-white/60
-                text-[10px] uppercase tracking-wider font-semibold transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2
+                text-white/40 hover:text-white/75
+                text-[11px] uppercase tracking-wider font-semibold transition-colors"
               tabIndex={-1}
             >
               {showPassword ? "Hide" : "Show"}
@@ -309,14 +312,14 @@ export default function LoginForm() {
 
         {/* ── Remember me / Forgot — login only ── */}
         {!isSignup && (
-          <div className="flex items-center justify-between text-[11px] text-white/30">
+          <div className="flex items-center justify-between gap-3 text-xs text-white/45">
             <label className="flex items-center gap-2 cursor-pointer hover:text-white/50 transition-colors">
-              <input type="checkbox" className="accent-white/50 rounded" />
+              <input type="checkbox" className="h-4 w-4 accent-indigo-400 rounded" />
               Remember me
             </label>
             <Link
               to="/forgot-password"
-              className="text-white/50 hover:text-white underline underline-offset-4 decoration-white/20 transition"
+              className="text-white/65 hover:text-white underline underline-offset-4 decoration-white/20 transition"
             >
               Forgot password?
             </Link>
@@ -329,19 +332,19 @@ export default function LoginForm() {
           whileTap={{ scale: 0.98 }}
           type="submit"
           disabled={isLoading}
-          className="w-full relative overflow-hidden
-          rounded-[10px]
-          border border-white/10
-          bg-gradient-to-tr from-[#111111] via-[#222222] to-[#111111]
-          py-2.5 text-[13px] font-semibold text-white
-          shadow-[0_4px_20px_rgba(0,0,0,0.5)]
-          transition disabled:opacity-50"
+          className={`w-full relative overflow-hidden
+          rounded-xl border
+          ${isSignup
+            ? "border-indigo-300/20 bg-gradient-to-r from-indigo-500 to-violet-500 shadow-[0_8px_24px_rgba(79,70,229,0.22)]"
+            : "border-rose-300/20 bg-gradient-to-r from-rose-500 to-pink-500 shadow-[0_8px_24px_rgba(244,63,94,0.22)]"}
+          py-3.5 text-sm font-semibold text-white
+          transition disabled:opacity-50`}
         >
           <div
             className="absolute inset-0 translate-x-[-100%]
             hover:translate-x-[100%]
             transition-transform duration-1000
-            bg-gradient-to-r from-transparent via-white/10 to-transparent"
+            bg-gradient-to-r from-transparent via-white/15 to-transparent"
           />
           <span className="relative z-10">
             {isLoading
@@ -351,11 +354,11 @@ export default function LoginForm() {
         </motion.button>
 
         {/* ── Switch login/signup ── */}
-        <p className="text-center text-xs text-white/30 pt-2">
+        <p className="text-center text-sm text-white/45 pt-1">
           {isSignup ? "Already have an account?" : "Don't have an account?"}{" "}
           <Link
             to={isSignup ? "/login" : "/signup"}
-            className="text-white hover:text-white/80 underline underline-offset-4 decoration-white/20 transition"
+            className="font-semibold text-indigo-200 hover:text-white underline underline-offset-4 decoration-indigo-200/30 transition"
           >
             {isSignup ? "Sign in" : "Sign up"}
           </Link>
