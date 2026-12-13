@@ -5,6 +5,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import { loginUser, signupUser } from "../../services/auth.service";
 import { useAuth } from "../../context/AuthContext";
 import { AuthPageLayout, inputCls, labelCls } from "./AuthUI";
+import SigninDesign from "./SigninDesign";
+
+const MotionDiv = motion.div;
+const MotionButton = motion.button;
 
 // ── Role redirect map ─────────────────────────────────────────
 const ROLE_REDIRECT = {
@@ -112,6 +116,23 @@ export default function LoginForm() {
 
   const locationState = location.state;
 
+  if (!isSignup) {
+    return (
+      <SigninDesign
+        formData={formData}
+        error={error}
+        successMessage={locationState?.message || successMessage}
+        isLoading={isLoading}
+        showPassword={showPassword}
+        onChange={handleChange}
+        onRoleSelect={handleRoleSelect}
+        onTogglePassword={() => setShowPassword((prev) => !prev)}
+        onSubmit={handleSubmit}
+        onBack={() => navigate(-1)}
+      />
+    );
+  }
+
   return (
     <AuthPageLayout showMarquee borderVariant="silver">
       {/* BACK BUTTON */}
@@ -151,7 +172,7 @@ export default function LoginForm() {
       {/* SUCCESS MESSAGE */}
       <AnimatePresence>
         {(locationState?.message || successMessage) && (
-          <motion.div
+          <MotionDiv
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -160,21 +181,21 @@ export default function LoginForm() {
             <p className="text-xs text-emerald-400 text-center">
               {locationState?.message || successMessage}
             </p>
-          </motion.div>
+          </MotionDiv>
         )}
       </AnimatePresence>
 
       {/* ERROR */}
       <AnimatePresence>
         {error && (
-          <motion.div
+          <MotionDiv
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             className="mb-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-1.5"
           >
             <p className="text-xs text-red-400 text-center">{error}</p>
-          </motion.div>
+          </MotionDiv>
         )}
       </AnimatePresence>
 
@@ -203,7 +224,7 @@ export default function LoginForm() {
             bg-black/40"
           >
             {formData.role && (
-              <motion.div
+              <MotionDiv
                 layout
                 transition={{
                   type: "spring",
@@ -243,7 +264,7 @@ export default function LoginForm() {
         {/* ── Dynamic ID — signup only ── */}
         <AnimatePresence mode="wait">
           {isSignup && formData.role && (
-            <motion.div
+            <MotionDiv
               key={formData.role}
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
@@ -267,7 +288,7 @@ export default function LoginForm() {
                   This ID must match your college records.
                 </p>
               </div>
-            </motion.div>
+            </MotionDiv>
           )}
         </AnimatePresence>
 
@@ -324,7 +345,7 @@ export default function LoginForm() {
         )}
 
         {/* ── Submit ── */}
-        <motion.button
+        <MotionButton
           whileHover={{ y: -1 }}
           whileTap={{ scale: 0.98 }}
           type="submit"
@@ -348,7 +369,7 @@ export default function LoginForm() {
               ? (isSignup ? "Creating account..." : "Signing in...")
               : (isSignup ? "Create Account" : "Sign in")}
           </span>
-        </motion.button>
+        </MotionButton>
 
         {/* ── Switch login/signup ── */}
         <p className="text-center text-xs text-white/30 pt-2">
