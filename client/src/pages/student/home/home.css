@@ -2209,6 +2209,9 @@
 }
 
 .cp-home {
+  min-height: 100vh;
+  padding-left: 0;
+
   padding-top: 112px;
 
   .cp-home__spinner {
