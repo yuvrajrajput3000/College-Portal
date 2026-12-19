@@ -13,7 +13,7 @@ export default function DashboardLayout({ children, isOpen }) {
           ease: [0.22, 1, 0.36, 1],
           duration: 0.3,
         }}
-        className="flex-1 min-h-screen bg-[#f8f9fa] dark:bg-[#0b0b0b] text-gray-900 dark:text-white overflow-hidden relative"
+        className="relative min-h-screen flex-1 overflow-hidden bg-[#1E1B29] text-[#F5F3FA]"
       >
         <div className="h-full w-full">{children}</div>
       </motion.div>

@@ -1,6 +1,5 @@
 import React, { useMemo, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
-import NoticeBoard from "../../components/Notices/NoticeBoard";
 import CalendarSection from "./home/CalendarSection.jsx";
 import CardsSection from "./home/CardsSection.jsx";
 import FinancialGateSection from "./home/FinancialGateSection.jsx";
@@ -232,9 +231,6 @@ export default function Dashboard() {
             }}
           />
 
-          <section className="cp-home__card cp-home__notice-card" aria-label="Notices">
-            <NoticeBoard />
-          </section>
         </div>
 
         <footer className="cp-home__footer">

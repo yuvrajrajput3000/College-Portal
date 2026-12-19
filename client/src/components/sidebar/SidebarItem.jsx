@@ -20,8 +20,8 @@ export default function SidebarItem({ item, isOpen }) {
           relative flex items-center w-full p-3 rounded-2xl group overflow-hidden transition-all duration-300
           ${isOpen ? "gap-4" : "justify-center"}
           ${active
-            ? "border border-gray-200 dark:border-white/[0.12] shadow-sm dark:shadow-[inset_0_0_10px_rgba(30, 30, 30, 1)] bg-gray-50 dark:bg-white/[0.05]"
-            : "hover:bg-gray-100 dark:hover:bg-white/[0.03] border border-transparent"
+            ? "border border-[#6D50B5]/40 shadow-[inset_0_0_18px_rgba(109,80,181,0.12)] bg-[#372F4D]"
+            : "hover:bg-[#2F2A40] border border-transparent"
           }
         `}
       >
@@ -35,15 +35,15 @@ export default function SidebarItem({ item, isOpen }) {
             overflow-hidden
             transition-all duration-300
             ${active
-              ? "bg-gradient-to-br from-gray-200 via-gray-400 to-gray-600 shadow-[0_0_15px_rgba(0,0,0,0.1)] dark:shadow-[0_0_15px_rgba(30, 30, 30, 1)]"
-              : "bg-gray-100 dark:bg-white/[0.08] group-hover:bg-gray-200 dark:group-hover:bg-white/[0.15]"
+              ? "bg-gradient-to-br from-[#6D50B5] via-[#7D61C9] to-[#B8A4F2] shadow-[0_0_15px_rgba(109,80,181,0.2)]"
+              : "bg-[#252132] group-hover:bg-[#372F4D]"
             }
           `}
         >
           <div className={`
             w-full h-full flex items-center justify-center rounded-[10px]
             transition-colors duration-300
-            ${active ? "bg-white dark:bg-[#202020] text-gray-900 dark:text-white" : "bg-white dark:bg-[#202020] text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white"}
+            ${active ? "bg-[#1E1B29] text-[#F5F3FA]" : "bg-[#1E1B29] text-[#B4ADC2] group-hover:text-[#F5F3FA]"}
           `}>
             <span className="text-xl flex items-center justify-center leading-none">
               {item.icon}
@@ -75,8 +75,8 @@ export default function SidebarItem({ item, isOpen }) {
                 font-medium text-[13px]
                 tracking-wide whitespace-nowrap overflow-hidden
                 ${active
-                  ? "text-gray-900 dark:text-white"
-                  : "text-gray-500 dark:text-white/60 group-hover:text-gray-900 dark:group-hover:text-white/90"
+                  ? "text-[#F5F3FA]"
+                  : "text-[#B4ADC2] group-hover:text-[#F5F3FA]"
                 }
               `}
             >
@@ -106,8 +106,8 @@ export default function SidebarItem({ item, isOpen }) {
                 ml-auto
                 w-1.5 h-1.5
                 rounded-full
-                bg-gray-900 dark:bg-white
-                shadow-[0_0_8px_rgba(0,0,0,0.2)] dark:shadow-[0_0_8px_rgba(255,255,255,0.8)]
+                bg-[#B8A4F2]
+                shadow-[0_0_8px_rgba(184,164,242,0.8)]
                 shrink-0
               "
             />

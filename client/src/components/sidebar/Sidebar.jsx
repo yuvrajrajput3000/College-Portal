@@ -35,21 +35,21 @@ export default function Sidebar({ isOpen, toggle }) {
         ease: [0.22, 1, 0.36, 1],
         duration: 0.3,
       }}
-      className="fixed left-0 top-0 h-screen z-50 flex flex-col"
+      className="fixed left-0 top-0 z-50 flex h-screen flex-col text-[#F5F3FA]"
+      style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" }}
     >
       <div
         className="
           relative h-full flex flex-col
-          bg-white/90 dark:bg-[#0f1115]/85
+          bg-[#1E1B29]/95
           backdrop-blur-3xl
-          border-r border-white/50 dark:border-white/10
-          shadow-[4px_0_40px_rgba(6,182,212,0.05)] dark:shadow-[0_10px_50px_rgba(0,0,0,0.55)]
-          rounded-r-[32px]
+          border-r border-white/[0.075]
+          shadow-[4px_0_40px_rgba(0,0,0,0.28)]
+          rounded-r-[28px]
           overflow-hidden
         "
       >
-        {/* Subtle light mode gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-500/[0.02] to-blue-500/[0.04] dark:hidden pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#6D50B5]/10 via-transparent to-[#252132]/20 pointer-events-none" />
         {/* HEADER */}
         <div className="px-6 py-8 flex items-center justify-between">
           <AnimatePresence mode="wait">
@@ -73,15 +73,15 @@ export default function Sidebar({ isOpen, toggle }) {
                   className="
                     w-10 h-10 rounded-xl
                     bg-gradient-to-br
-                    from-gray-100 to-gray-200 dark:from-white/20 dark:to-white/5
-                    border border-gray-200 dark:border-white/20
+                    from-[#372F4D] to-[#252132]
+                    border border-white/10
                     flex items-center justify-center
                     shadow-lg
                   "
                 >
                   <div
                     className="
-                      w-5 h-5 border-2 border-gray-400 dark:border-white/80
+                      w-5 h-5 border-2 border-[#B8A4F2]
                       rounded-sm rotate-45
                     "
                   />
@@ -93,7 +93,7 @@ export default function Sidebar({ isOpen, toggle }) {
                       text-[14px]
                       font-bold
                       tracking-[0.2em]
-                      text-gray-900 dark:text-white
+                      text-[#F5F3FA]
                       uppercase
                     "
                   >
@@ -103,7 +103,7 @@ export default function Sidebar({ isOpen, toggle }) {
                   <p
                     className="
                       text-[10px]
-                      text-gray-400 dark:text-white/40
+                      text-[#8B839C]
                       tracking-[0.1em]
                       uppercase
                     "
@@ -127,10 +127,10 @@ export default function Sidebar({ isOpen, toggle }) {
             className="
               w-8 h-8 rounded-full
               flex items-center justify-center
-              bg-gray-100 dark:bg-[#0f1115]
-              border border-gray-200 dark:border-white/10
-              text-gray-400 dark:text-white/50
-              hover:text-gray-900 dark:hover:text-white
+              bg-[#252132]
+              border border-white/[0.075]
+              text-[#B4ADC2]
+              hover:bg-[#2F2A40] hover:text-[#F5F3FA]
               transition-all duration-300
             "
           >
@@ -146,7 +146,7 @@ export default function Sidebar({ isOpen, toggle }) {
 
         {/* DIVIDER */}
         <div className="mx-6 mb-4">
-          <div className="h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-white/10 to-transparent" />
+          <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
         </div>
 
         {/* USER */}
@@ -161,8 +161,8 @@ export default function Sidebar({ isOpen, toggle }) {
               <div
                 className="
                   rounded-3xl
-                  bg-gray-50 dark:bg-white/[0.03]
-                  border border-gray-200 dark:border-white/[0.06]
+                  bg-[#252132]
+                  border border-white/[0.075]
                   p-4
                   flex items-center gap-3
                 "
@@ -170,25 +170,25 @@ export default function Sidebar({ isOpen, toggle }) {
                 <div
                   className="
                     relative w-11 h-11 rounded-full p-[1.5px]
-                    bg-gradient-to-br from-gray-200 via-gray-400 to-gray-600
-                    shadow-[0_0_15px_rgba(0,0,0,0.05)] dark:shadow-[0_0_15px_rgba(255,255,255,0.1)]
+                    bg-gradient-to-br from-[#6D50B5] via-[#7D61C9] to-[#B8A4F2]
+                    shadow-[0_0_15px_rgba(109,80,181,0.2)]
                     flex-shrink-0
                   "
                 >
-                  <div className="w-full h-full rounded-full bg-white dark:bg-[#111] flex items-center justify-center text-[12px] font-bold text-gray-700 dark:text-white/80 border border-gray-200 dark:border-white/10">
+                  <div className="w-full h-full rounded-full bg-[#1E1B29] flex items-center justify-center text-[12px] font-bold text-[#F5F3FA] border border-white/10">
                     {(user?.name || "U").charAt(0).toUpperCase()}
                   </div>
                 </div>
 
                 <div className="overflow-hidden">
-                  <p className="text-[12px] font-semibold text-gray-900 dark:text-white truncate">
+                  <p className="text-[12px] font-semibold text-[#F5F3FA] truncate">
                     {user.name}
                   </p>
 
                   <p
                     className="
                       text-[10px]
-                      text-gray-400 dark:text-white/40
+                      text-[#8B839C]
                       truncate uppercase
                       tracking-wide
                     "
@@ -232,7 +232,7 @@ export default function Sidebar({ isOpen, toggle }) {
             onClick={handleLogout}
             className={`
               relative flex items-center w-full p-3 rounded-2xl group overflow-hidden transition-all duration-300
-              border border-transparent hover:bg-gray-50 dark:hover:bg-white/[0.04] hover:border-gray-200 dark:hover:border-white/10
+              border border-transparent hover:bg-[#2F2A40] hover:border-white/10
               ${isOpen ? "gap-4" : "justify-center"}
             `}
           >
@@ -245,13 +245,13 @@ export default function Sidebar({ isOpen, toggle }) {
                 rounded-xl p-[1.5px]
                 overflow-hidden
                 transition-all duration-300
-                bg-gray-100 dark:bg-white/[0.08] group-hover:bg-gray-200 dark:group-hover:bg-white/[0.15]
+                bg-[#252132] group-hover:bg-[#372F4D]
               `}
             >
               <div className={`
                 w-full h-full flex items-center justify-center rounded-[10px]
                 transition-colors duration-300
-                bg-white dark:bg-[#202020] text-gray-500 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white
+                bg-[#1E1B29] text-[#B4ADC2] group-hover:text-[#B8A4F2]
               `}>
                 <span className="text-xl flex items-center justify-center leading-none">
                   🚪
@@ -281,7 +281,7 @@ export default function Sidebar({ isOpen, toggle }) {
                   className={`
                     font-medium text-[13px]
                     tracking-wide whitespace-nowrap overflow-hidden
-                    text-gray-500 dark:text-white/60 group-hover:text-gray-900 dark:group-hover:text-white
+                    text-[#B4ADC2] group-hover:text-[#F5F3FA]
                   `}
                 >
                   Logout
