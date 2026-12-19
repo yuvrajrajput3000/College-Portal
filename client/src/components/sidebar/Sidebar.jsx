@@ -42,10 +42,7 @@ export default function Sidebar({ isOpen, toggle }) {
         className="
           relative h-full flex flex-col
           bg-white dark:bg-[#1E1B29]
-          backdrop-blur-3xl
           border-r border-gray-200 dark:border-white/[0.075]
-          shadow-[4px_0_40px_rgba(0,0,0,0.08)] dark:shadow-[4px_0_40px_rgba(0,0,0,0.28)]
-          rounded-r-[28px]
           overflow-hidden
         "
       >
