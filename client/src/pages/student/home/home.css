@@ -67,7 +67,7 @@
 .cp-home__inner {
   width: 100%;
   max-width: 1220px;
-  margin: 0 auto 0 0;
+  margin: 0 auto;
 }
 
 html.dark .cp-home {
@@ -2259,11 +2259,15 @@ html.dark .cp-home {
 
 .cp-home {
   min-height: 100vh;
-  padding-left: 0;
-
-  padding-top: 112px;
+  padding: 112px 32px 52px;
 
   .cp-home__spinner {
     animation-duration: 1.4s;
+  }
+}
+
+@media (max-width: 767px) {
+  .cp-home {
+    padding: 112px 16px 36px;
   }
 }
