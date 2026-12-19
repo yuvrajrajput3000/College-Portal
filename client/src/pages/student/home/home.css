@@ -2083,13 +2083,21 @@ html.dark .cp-home {
 }
 
 .cp-home__pass-meta-panel {
+  --pass-meta-status-bg: rgba(21, 128, 61, 0.1);
+  --pass-meta-status-border: rgba(21, 128, 61, 0.2);
   border-radius: 14px;
   padding: 22px 24px;
-  background-color: #1A1724;
+  border: 1px solid var(--home-divider);
+  background-color: var(--home-form-surface);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
+}
+
+html.dark .cp-home .cp-home__pass-meta-panel {
+  --pass-meta-status-bg: rgba(74, 222, 128, 0.1);
+  --pass-meta-status-border: rgba(74, 222, 128, 0.22);
 }
 
 .cp-home__pass-meta-header {
@@ -2107,6 +2115,10 @@ html.dark .cp-home {
 }
 
 .cp-home__pass-status {
+  padding: 4px 9px;
+  border: 1px solid var(--pass-meta-status-border);
+  border-radius: 999px;
+  background-color: var(--pass-meta-status-bg);
   font-size: 12.5px;
   font-weight: 600;
   color: var(--home-success);
