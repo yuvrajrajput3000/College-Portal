@@ -67,10 +67,10 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
           px-3
           flex items-center gap-3
           rounded-l-full rounded-r-2xl
-          border border-white/[0.075]
-          bg-[#1E1B29]/95
+          border border-gray-200 dark:border-white/[0.075]
+          bg-white dark:bg-[#1E1B29]
           backdrop-blur-3xl
-          shadow-[0_10px_40px_rgba(0,0,0,0.35)]
+          shadow-[0_10px_40px_rgba(0,0,0,0.10)] dark:shadow-[0_10px_40px_rgba(0,0,0,0.35)]
           transition-all duration-500
         "
       >
@@ -80,9 +80,9 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
             absolute inset-0
             rounded-l-full rounded-r-2xl
             bg-gradient-to-tr
-            from-[#6D50B5]/[0.06]
+            from-[#6D50B5]/[0.025] dark:from-[#6D50B5]/[0.06]
             via-transparent
-            to-white/[0.025]
+            to-gray-900/[0.015] dark:to-white/[0.025]
             pointer-events-none
           "
         />
@@ -109,14 +109,13 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                     h-11 px-6
                     flex items-center justify-center
                     rounded-xl
-                    border border-white/[0.075]
+                    border border-gray-200 dark:border-white/[0.075]
                     bg-gradient-to-b
-                    from-[#2F2A40]
-                    via-[#252132]
-                    to-[#1E1B29]
-                    shadow-[0_5px_20px_rgba(109,80,181,0.12)]
+                    from-white via-gray-50 to-[#f8f9fa]
+                    dark:from-[#2F2A40] dark:via-[#252132] dark:to-[#1E1B29]
+                    shadow-[0_5px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_5px_20px_rgba(109,80,181,0.12)]
                     transition-all duration-500
-                    hover:border-[#6D50B5]/60
+                    hover:border-[#6D50B5]/35 dark:hover:border-[#6D50B5]/60
                   "
                 >
                   {/* Shine */}
@@ -126,7 +125,7 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                       translate-x-[-100%]
                       bg-gradient-to-r
                       from-transparent
-                      via-[#B8A4F2]/[0.14]
+                      via-[#6D50B5]/[0.08] dark:via-[#B8A4F2]/[0.14]
                       to-transparent
                       transition-transform duration-1000
                       group-hover:translate-x-[100%]
@@ -140,9 +139,9 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                       font-black
                       uppercase
                       tracking-[0.25em]
-                      text-[#B4ADC2]
+                      text-gray-600 dark:text-[#B4ADC2]
                       transition-colors
-                      group-hover:text-[#F5F3FA]
+                      group-hover:text-gray-900 dark:group-hover:text-[#F5F3FA]
                     "
                   >
                     {pageTitle}
@@ -159,10 +158,10 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                   w-10 h-10
                   flex items-center justify-center
                   rounded-xl
-                  border border-white/[0.075]
-                  bg-[#252132]
-                  text-[#B8A4F2]
-                  hover:bg-[#2F2A40]
+                  border border-gray-200 dark:border-white/[0.075]
+                  bg-gray-50 dark:bg-[#252132]
+                  text-[#6D50B5] dark:text-[#B8A4F2]
+                  hover:bg-gray-100 dark:hover:bg-[#2F2A40]
                   transition-all duration-300
                 "
               >
@@ -181,12 +180,12 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                     h-12
                     pl-3 pr-2.5
                     rounded-2xl
-                    border border-white/[0.075]
-                    bg-[#252132]
+                    border border-gray-200 dark:border-white/[0.075]
+                    bg-gray-50 dark:bg-[#252132]
                     backdrop-blur-2xl
-                    shadow-[0_5px_25px_rgba(0,0,0,0.28)]
-                    hover:border-[#6D50B5]/50
-                    hover:bg-[#2F2A40]
+                    shadow-[0_5px_25px_rgba(0,0,0,0.08)] dark:shadow-[0_5px_25px_rgba(0,0,0,0.28)]
+                    hover:border-[#6D50B5]/35 dark:hover:border-[#6D50B5]/50
+                    hover:bg-gray-100 dark:hover:bg-[#2F2A40]
                     transition-all duration-500
                   "
                 >
@@ -210,7 +209,7 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                         text-[11px]
                         font-bold
                         tracking-tight
-                        text-[#F5F3FA]
+                        text-gray-900 dark:text-[#F5F3FA]
                         leading-none
                       "
                     >
@@ -223,7 +222,7 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                         text-[8px]
                         uppercase
                         tracking-[0.18em]
-                        text-[#8B839C]
+                        text-gray-500 dark:text-[#8B839C]
                         font-semibold
                       "
                     >
@@ -237,9 +236,9 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                       relative
                       w-9 h-9
                       rounded-xl
-                      border border-white/[0.10]
+                      border border-gray-200 dark:border-white/[0.10]
                       bg-gradient-to-br
-                      from-[#372F4D] to-[#252132]
+                      from-gray-100 to-gray-200 dark:from-[#372F4D] dark:to-[#252132]
                       flex items-center justify-center
                       shadow-inner
                       overflow-hidden
@@ -249,7 +248,7 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                       className="
                         text-[11px]
                         font-black
-                        text-[#F5F3FA]
+                        text-gray-800 dark:text-[#F5F3FA]
                       "
                     >
                       {(user?.name || user?.email || "U")
@@ -272,9 +271,9 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                   <span
                     className={`
                       ml-2 text-[10px]
-                      text-[#8B839C]
+                      text-gray-500 dark:text-[#8B839C]
                       transition-all duration-500
-                      ${isProfileOpen ? "rotate-180 text-[#B8A4F2]" : ""}
+                      ${isProfileOpen ? "rotate-180 text-[#6D50B5] dark:text-[#B8A4F2]" : ""}
                     `}
                   >
                     ▼
@@ -307,10 +306,10 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                         absolute right-0 mt-3
                         w-64
                         rounded-2xl
-                        border border-white/[0.075]
-                        bg-[#252132]/95
+                        border border-gray-200 dark:border-white/[0.075]
+                        bg-white dark:bg-[#252132]
                         backdrop-blur-3xl
-                        shadow-[0_10px_50px_rgba(0,0,0,0.4)]
+                        shadow-[0_10px_50px_rgba(0,0,0,0.14)] dark:shadow-[0_10px_50px_rgba(0,0,0,0.4)]
                         overflow-hidden
                         p-2
                       "
@@ -319,7 +318,7 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                       <div
                         className="
                           px-4 py-4
-                          border-b border-white/[0.075]
+                          border-b border-gray-200 dark:border-white/[0.075]
                         "
                       >
                         <p
@@ -327,7 +326,7 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                             text-[9px]
                             uppercase
                             tracking-[0.25em]
-                            text-[#8B839C]
+                            text-gray-500 dark:text-[#8B839C]
                             font-bold
                             mb-2
                           "
@@ -335,7 +334,7 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                           Account
                         </p>
 
-                        <p className="text-sm text-[#F5F3FA] truncate">
+                        <p className="text-sm text-gray-900 dark:text-[#F5F3FA] truncate">
                           {user?.email}
                         </p>
                       </div>
@@ -350,13 +349,13 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                           w-full flex items-center gap-3
                           rounded-xl
                           px-3 py-3
-                          text-sm text-[#B4ADC2]
-                          hover:text-[#F5F3FA]
-                          hover:bg-[#2F2A40]
+                          text-sm text-gray-600 dark:text-[#B4ADC2]
+                          hover:text-gray-900 dark:hover:text-[#F5F3FA]
+                          hover:bg-gray-100 dark:hover:bg-[#2F2A40]
                           transition-all
                         "
                       >
-                        <span className="text-[#B8A4F2] text-sm">👤</span>
+                        <span className="text-[#6D50B5] dark:text-[#B8A4F2] text-sm">👤</span>
 
                         <span>View Profile</span>
                       </button>
@@ -374,9 +373,9 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                           uppercase
                           tracking-[0.18em]
                           font-bold
-                          text-[#B4ADC2]
-                          hover:text-[#F5F3FA]
-                          hover:bg-[#2F2A40]
+                          text-[#4b5563] dark:text-[#B4ADC2]
+                          hover:text-gray-900 dark:hover:text-[#F5F3FA]
+                          hover:bg-gray-100 dark:hover:bg-[#2F2A40]
                           transition-all
                         "
                       >
@@ -385,8 +384,8 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                         <div
                           className="
                             w-2 h-2 rounded-full
-                            bg-[#B8A4F2]
-                            shadow-[0_0_10px_rgba(184,164,242,0.3)]
+                            bg-[#6D50B5] dark:bg-[#B8A4F2]
+                            shadow-[0_0_10px_rgba(109,80,181,0.25)] dark:shadow-[0_0_10px_rgba(184,164,242,0.3)]
                           "
                         />
                       </button>
@@ -410,16 +409,16 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                 className="
                   h-11 px-6
                   rounded-xl
-                  border border-white/[0.075]
-                  bg-[#252132]
+                  border border-gray-200 dark:border-white/[0.075]
+                  bg-white dark:bg-[#252132]
                   flex items-center justify-center
                   text-[10px]
                   uppercase
                   tracking-[0.22em]
                   font-bold
-                  text-[#B4ADC2]
-                  hover:text-[#F5F3FA]
-                  hover:bg-[#2F2A40]
+                  text-gray-600 dark:text-[#B4ADC2]
+                  hover:text-gray-900 dark:hover:text-[#F5F3FA]
+                  hover:bg-gray-100 dark:hover:bg-[#2F2A40]
                   transition-all duration-300
                 "
               >
@@ -437,14 +436,13 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                     group relative overflow-hidden
                     h-11 px-7
                     rounded-xl
-                    border border-white/[0.075]
+                    border border-gray-200 dark:border-white/[0.075]
                     bg-gradient-to-b
-                    from-[#372F4D]
-                    via-[#252132]
-                    to-[#1E1B29]
+                    from-gray-100 via-white to-[#f8f9fa]
+                    dark:from-[#372F4D] dark:via-[#252132] dark:to-[#1E1B29]
                     flex items-center justify-center
-                    shadow-[0_5px_20px_rgba(109,80,181,0.18)]
-                    hover:border-[#6D50B5]/60
+                    shadow-[0_5px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_5px_20px_rgba(109,80,181,0.18)]
+                    hover:border-[#6D50B5]/35 dark:hover:border-[#6D50B5]/60
                     transition-all duration-500
                   "
                 >
@@ -455,7 +453,7 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                       translate-x-[-100%]
                       bg-gradient-to-r
                       from-transparent
-                      via-[#B8A4F2]/[0.14]
+                      via-[#6D50B5]/[0.08] dark:via-[#B8A4F2]/[0.14]
                       to-transparent
                       transition-transform duration-1000
                       group-hover:translate-x-[100%]
@@ -469,7 +467,7 @@ export default function AppNavbar({ isOpen, isLoggedIn }) {
                       uppercase
                       tracking-[0.25em]
                       font-black
-                      text-white
+                      text-gray-900 dark:text-[#F5F3FA]
                     "
                   >
                     Sign Up

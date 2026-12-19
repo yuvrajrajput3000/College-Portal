@@ -20,8 +20,8 @@ export default function SidebarItem({ item, isOpen }) {
           relative flex items-center w-full p-3 rounded-2xl group overflow-hidden transition-all duration-300
           ${isOpen ? "gap-4" : "justify-center"}
           ${active
-            ? "border border-[#6D50B5]/40 shadow-[inset_0_0_18px_rgba(109,80,181,0.12)] bg-[#372F4D]"
-            : "hover:bg-[#2F2A40] border border-transparent"
+            ? "border border-[#6D50B5]/25 dark:border-[#6D50B5]/40 shadow-[inset_0_0_18px_rgba(109,80,181,0.08)] dark:shadow-[inset_0_0_18px_rgba(109,80,181,0.12)] bg-[#F1ECFA] dark:bg-[#372F4D]"
+            : "hover:bg-gray-100 dark:hover:bg-[#2F2A40] border border-transparent"
           }
         `}
       >
@@ -35,15 +35,15 @@ export default function SidebarItem({ item, isOpen }) {
             overflow-hidden
             transition-all duration-300
             ${active
-              ? "bg-gradient-to-br from-[#6D50B5] via-[#7D61C9] to-[#B8A4F2] shadow-[0_0_15px_rgba(109,80,181,0.2)]"
-              : "bg-[#252132] group-hover:bg-[#372F4D]"
+              ? "bg-gradient-to-br from-[#6D50B5] via-[#7D61C9] to-[#B8A4F2] shadow-[0_0_15px_rgba(109,80,181,0.16)] dark:shadow-[0_0_15px_rgba(109,80,181,0.2)]"
+              : "bg-gray-100 dark:bg-[#252132] group-hover:bg-gray-200 dark:group-hover:bg-[#372F4D]"
             }
           `}
         >
           <div className={`
             w-full h-full flex items-center justify-center rounded-[10px]
             transition-colors duration-300
-            ${active ? "bg-[#1E1B29] text-[#F5F3FA]" : "bg-[#1E1B29] text-[#B4ADC2] group-hover:text-[#F5F3FA]"}
+            ${active ? "bg-white dark:bg-[#1E1B29] text-[#35294B] dark:text-[#F5F3FA]" : "bg-white dark:bg-[#1E1B29] text-gray-500 dark:text-[#B4ADC2] group-hover:text-gray-900 dark:group-hover:text-[#F5F3FA]"}
           `}>
             <span className="text-xl flex items-center justify-center leading-none">
               {item.icon}
@@ -75,8 +75,8 @@ export default function SidebarItem({ item, isOpen }) {
                 font-medium text-[13px]
                 tracking-wide whitespace-nowrap overflow-hidden
                 ${active
-                  ? "text-[#F5F3FA]"
-                  : "text-[#B4ADC2] group-hover:text-[#F5F3FA]"
+                  ? "text-[#35294B] dark:text-[#F5F3FA]"
+                  : "text-gray-600 dark:text-[#B4ADC2] group-hover:text-gray-900 dark:group-hover:text-[#F5F3FA]"
                 }
               `}
             >
@@ -106,8 +106,8 @@ export default function SidebarItem({ item, isOpen }) {
                 ml-auto
                 w-1.5 h-1.5
                 rounded-full
-                bg-[#B8A4F2]
-                shadow-[0_0_8px_rgba(184,164,242,0.8)]
+                bg-[#6D50B5] dark:bg-[#B8A4F2]
+                shadow-[0_0_8px_rgba(109,80,181,0.4)] dark:shadow-[0_0_8px_rgba(184,164,242,0.8)]
                 shrink-0
               "
             />
