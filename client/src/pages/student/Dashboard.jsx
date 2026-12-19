@@ -7,7 +7,6 @@ import {
   LuBell as Bell,
   LuClock3 as Clock3,
   LuBookOpen as BookOpen,
-  LuBus as Bus,
   LuCircleCheck as CheckCircle,
   LuUser as User,
   LuChevronLeft as ChevronLeft,
@@ -17,14 +16,14 @@ import {
   LuMail as Mail,
   LuPhone as Phone,
   LuMapPin as MapPin,
-  LuExternalLink as ExternalLink
+  LuExternalLink as ExternalLink,
 } from "react-icons/lu";
 
 import { useAuth } from "../../context/AuthContext";
 import NoticeBoard from "../../components/Notices/NoticeBoard";
 
 const StatCardBadge = ({ text }) => (
-  <span className="px-3 py-1 bg-gray-200 dark:bg-white/[0.04] rounded-full text-[9px] font-bold tracking-[0.2em] text-gray-500 dark:text-white/40 uppercase">
+  <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-white/50">
     {text}
   </span>
 );
@@ -121,418 +120,351 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] text-neutral-950 dark:bg-[#0b0b0b] dark:text-neutral-50 transition-colors duration-500 font-sans selection:bg-cyan-500 selection:text-black overflow-y-auto px-4 pt-28 pb-20 lg:px-10 custom-scrollbar">
-      <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] dark:bg-[radial-gradient(#1f2937_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-40"></div>
-      <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-cyan-500/10 via-transparent to-transparent pointer-events-none blur-2xl"></div>
+    <div className="min-h-screen overflow-y-auto bg-[#0b0b0b] px-4 pb-20 pt-28 font-sans text-neutral-50 transition-colors duration-500 selection:bg-cyan-500 selection:text-black lg:px-10">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#1f2937_1px,transparent_1px)] opacity-30 [background-size:24px_24px]" />
+      <div className="pointer-events-none absolute left-0 right-0 top-0 h-96 bg-gradient-to-b from-cyan-500/10 via-transparent to-transparent blur-2xl" />
 
-      <div className="max-w-[1400px] mx-auto space-y-12 relative z-10">
-
-        {/* TOP HEADER */}
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col md:flex-row md:items-center justify-between border-b border-gray-200 dark:border-neutral-800/60 pb-8"
-        >
-          <div className="flex items-center gap-5">
-            <div className="w-14 h-14 bg-gray-100 dark:bg-[#e2e2e2] rounded-[1.25rem] flex items-center justify-center text-gray-900 dark:text-[#111] font-black text-3xl shadow-[0_0_30px_rgba(0,0,0,0.05)] dark:shadow-[0_0_30px_rgba(255,255,255,0.1)]">
-              <GraduationCap size={32} />
+      <main className="relative z-10 mx-auto max-w-[1400px] space-y-8">
+        <header className="flex flex-col justify-between gap-6 border-b border-neutral-800/70 pb-7 md:flex-row md:items-center">
+          <div className="flex items-center gap-4">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-neutral-950">
+              <GraduationCap size={26} />
             </div>
             <div>
-              <h1 className="text-2xl font-black italic tracking-tighter text-gray-900 dark:text-white flex items-center gap-2">
-                College Portal <span className="text-gray-400 dark:text-white/40 font-medium tracking-normal text-xl">/ Student Oracle</span>
-              </h1>
-              <p className="text-[9px] font-bold text-gray-500 dark:text-white/40 tracking-[0.25em] uppercase mt-1">
-                Identity Protocol Active: {user?.name || "Student"}
+              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-400">
+                Identity protocol active: {user?.name || "Student"}
               </p>
+              <h1 className="mt-1 text-2xl font-black tracking-tight sm:text-3xl">
+                Student Dashboard
+              </h1>
             </div>
           </div>
-
-          <div className="flex items-center gap-8 mt-6 md:mt-0">
-            <div className="text-right hidden sm:block">
-              <h3 className="text-[13px] font-bold text-gray-900 dark:text-white tracking-wide">Winter Semester 2024</h3>
-              <p className="text-[9px] font-bold text-cyan-600 dark:text-cyan-400 tracking-[0.2em] uppercase mt-1">
-                B.TECH COMPUTER SCIENCE • YEAR 3
+          <div className="flex items-center justify-between gap-6 md:justify-end">
+            <div className="md:text-right">
+              <p className="text-sm font-bold">Winter Semester 2024</p>
+              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.18em] text-white/40">
+                B.Tech Computer Science · Year 3
               </p>
             </div>
-            <div className="w-px h-8 bg-gray-200 dark:bg-white/10 hidden sm:block" />
-            <button className="w-12 h-12 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center bg-gray-50 dark:bg-white/[0.02] hover:bg-gray-100 dark:hover:bg-white/[0.05] transition-colors">
-              <Bell size={20} className="text-gray-500 dark:text-white/60" />
+            <button
+              type="button"
+              aria-label="Notifications"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition hover:bg-white/[0.08]"
+            >
+              <Bell size={18} />
             </button>
           </div>
-        </motion.div>
+        </header>
 
-        {/* PROFILE */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr] gap-12">
-
-          {/* Profile */}
-          <div className="space-y-6">
-            <div className="flex items-center justify-between px-2">
+        <section className="grid gap-5 lg:grid-cols-[1.1fr_2fr]">
+          <div className="rounded-3xl border border-white/[0.08] bg-[#111] p-6 sm:p-8">
+            <div className="mb-6 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center bg-gray-50 dark:bg-white/[0.02]">
-                  <User size={14} className="text-gray-600 dark:text-white/60" />
-                </div>
-                <h3 className="text-xl font-black italic tracking-tighter text-gray-900 dark:text-white">Profile</h3>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]">
+                  <User size={15} className="text-white/60" />
+                </span>
+                <h2 className="text-lg font-bold">Student Profile</h2>
               </div>
-              <button className="text-[9px] font-bold tracking-[0.2em] text-gray-400 dark:text-white/40 uppercase hover:text-gray-900 dark:hover:text-white transition-colors">Edit</button>
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">
+                Year 3
+              </span>
             </div>
-
-            <div className="border-t border-gray-200 dark:border-neutral-800/60 py-6 flex items-center gap-5">
-              <div className="w-20 h-20 bg-gray-100 dark:bg-white rounded-2xl relative overflow-hidden flex-shrink-0 border border-gray-200 dark:border-white/10">
-                {/* Mock image fallback to initials if no image */}
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300 dark:from-white dark:to-gray-400 flex items-center justify-center text-gray-900 dark:text-black font-black text-3xl">
-                  {(user?.name || "A").charAt(0)}
-                </div>
-                <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white dark:border-[#111]" />
+            <div className="flex items-center gap-4 border-t border-white/[0.07] pt-6">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-200 to-slate-400 text-2xl font-black text-slate-950">
+                {(user?.name || "A").charAt(0)}
               </div>
-              <div>
-                <h3 className="text-2xl font-black italic tracking-tighter text-gray-900 dark:text-white leading-none">
-                  {user?.name || "Alex Rivers"}
-                </h3>
-                <p className="text-[10px] font-bold tracking-[0.2em] text-gray-500 dark:text-white/40 uppercase mt-3">
-                  CS • YEAR 3
+              <div className="min-w-0">
+                <p className="truncate text-xl font-black">{user?.name || "Alex Rivers"}</p>
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.15em] text-white/45">
+                  Computer Science
                 </p>
-                <p className="text-[10px] font-bold tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase mt-1">
+                <p className="mt-1 truncate text-xs text-white/35">
                   {user?.email || "alex@collegeportal.edu"}
                 </p>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* 3 STAT CARDS */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6">
-          {stats.map((stat, idx) => {
-            const Icon = stat.icon;
-            return (
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1 }}
-                key={idx}
-                className="border-t border-gray-200 dark:border-neutral-800/60 py-8 relative overflow-hidden group"
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-gray-900/[0.01] dark:from-white/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-                <div className="flex justify-between items-start mb-12">
-                  <div className="w-10 h-10 rounded-full border border-gray-200 dark:border-white/[0.08] flex items-center justify-center bg-gray-50 dark:bg-white/[0.02]">
-                    <Icon size={16} className="text-gray-400 dark:text-white/40" />
+          <div className="grid gap-4 sm:grid-cols-3">
+            {stats.map((stat, idx) => {
+              const Icon = stat.icon;
+              return (
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.1 }}
+                  key={idx}
+                  className="rounded-3xl border border-white/[0.08] bg-[#111] p-5 sm:p-6"
+                >
+                  <div className="mb-8 flex items-center justify-between gap-2">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03]">
+                      <Icon size={16} className="text-cyan-300" />
+                    </span>
+                    <StatCardBadge text={stat.badge} />
                   </div>
-                  <StatCardBadge text={stat.badge} />
-                </div>
-
-                <div>
-                  <p className="text-[10px] font-bold tracking-[0.2em] text-gray-500 dark:text-white/40 uppercase mb-2">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/45">
                     {stat.label}
                   </p>
-                  <h2 className="text-[3.5rem] font-black italic tracking-tighter text-gray-900 dark:text-white/90 leading-none">
-                    {stat.value}
-                  </h2>
-                  <p className="text-[9px] font-bold tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase mt-4">
+                  <p className="mt-2 text-3xl font-black tracking-tight">{stat.value}</p>
+                  <p className="mt-2 text-[9px] font-bold uppercase tracking-[0.12em] text-white/30">
                     {stat.desc}
                   </p>
-                </div>
-              </motion.div>
-            )
-          })}
-        </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </section>
 
-        {/* MIDDLE GRID: Calendar, Timeline, Library, Daily Oracle */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr_1fr] gap-8 pt-8">
+        <section className="grid gap-5 xl:grid-cols-[1fr_1.2fr_1fr]">
+          <div className="rounded-3xl border border-white/[0.08] bg-[#111] p-5 sm:p-6">
+            <div className="mb-6 flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03]">
+                <Calendar size={15} className="text-cyan-300" />
+              </span>
+              <h2 className="text-lg font-bold">Academic Calendar</h2>
+            </div>
+            <div className="mb-5 flex items-center justify-between rounded-full border border-white/[0.07] bg-white/[0.02] p-1">
+              <button
+                type="button"
+                aria-label="Previous month"
+                onClick={handlePrevMonth}
+                className="flex h-8 w-8 items-center justify-center rounded-full text-white/50 transition hover:bg-white/[0.08] hover:text-white"
+              >
+                <ChevronLeft size={15} />
+              </button>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/75">
+                {currentMonth}
+              </span>
+              <button
+                type="button"
+                aria-label="Next month"
+                onClick={handleNextMonth}
+                className="flex h-8 w-8 items-center justify-center rounded-full text-white/50 transition hover:bg-white/[0.08] hover:text-white"
+              >
+                <ChevronRight size={15} />
+              </button>
+            </div>
+            <div className="grid grid-cols-7 gap-y-3 text-center">
+              {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((day) => (
+                <span key={day} className="text-[8px] font-black tracking-wider text-white/30">
+                  {day}
+                </span>
+              ))}
+              {Array(new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay())
+                .fill("")
+                .map((_, index) => <span key={`empty-${index}`} />)}
+              {Array.from(
+                { length: new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate() },
+                (_, index) => index + 1
+              ).map((day) => {
+                const isToday =
+                  new Date().getFullYear() === currentDate.getFullYear() &&
+                  new Date().getMonth() === currentDate.getMonth() &&
+                  new Date().getDate() === day;
+                const isDemoHighlight =
+                  currentDate.getFullYear() === 2026 &&
+                  currentDate.getMonth() === 4 &&
+                  day === 15;
+                const isHighlighted = isToday || isDemoHighlight;
 
-          {/* Academic Oracle (Calendar) */}
-          <div className="bg-white dark:bg-[#111111] border border-gray-200 dark:border-white/[0.05] rounded-[2rem] p-6 md:p-8 space-y-6 shadow-sm dark:shadow-none hover:border-gray-300 dark:hover:border-white/[0.1] transition-colors duration-300">
-            <div className="flex items-center gap-3 px-2">
-              <div className="w-8 h-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center bg-gray-50 dark:bg-white/[0.02]">
-                <Calendar size={14} className="text-gray-600 dark:text-white/60" />
+                return (
+                  <span
+                    key={`day-${day}`}
+                    className={`mx-auto flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${
+                      isHighlighted ? "bg-white text-black" : "text-white/60"
+                    }`}
+                  >
+                    {day}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-white/[0.08] bg-[#111] p-5 sm:p-6">
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <p className="text-[9px] font-black uppercase tracking-[0.24em] text-white/35">
+                  Stay ahead
+                </p>
+                <h2 className="mt-1 text-lg font-bold">Upcoming Timeline</h2>
               </div>
-              <h3 className="text-xl font-black italic tracking-tighter text-gray-900 dark:text-white">Academic Oracle</h3>
+              <span className="rounded-full bg-cyan-400/10 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-cyan-300">
+                {upcoming.length + 1} events
+              </span>
             </div>
-
-            <div className="flex items-center justify-between border border-gray-200 dark:border-white/[0.04] rounded-full p-1 bg-gray-50 dark:bg-white/[0.02] w-full">
-              <button onClick={handlePrevMonth} className="w-8 h-8 flex items-center justify-center text-gray-400 dark:text-white/40 hover:text-gray-900 dark:hover:text-white"><ChevronLeft size={14} /></button>
-              <span className="text-[10px] font-bold tracking-[0.2em] text-gray-700 dark:text-white/80 uppercase">{currentMonth}</span>
-              <button onClick={handleNextMonth} className="w-8 h-8 flex items-center justify-center text-gray-400 dark:text-white/40 hover:text-gray-900 dark:hover:text-white"><ChevronRight size={14} /></button>
+            <div className="space-y-5 border-l border-white/10 pl-5">
+              {upcoming.map((item, index) => (
+                <div key={index} className="relative">
+                  <span className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full bg-cyan-300" />
+                  <h3 className="font-bold text-white/90">{item.event}</h3>
+                  <div className="mt-2 flex items-center gap-3">
+                    <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-white/40">
+                      {item.date}
+                    </span>
+                    <span className="rounded bg-white/[0.06] px-2 py-1 text-[8px] font-black tracking-wider text-white/55">
+                      {item.tag}
+                    </span>
+                  </div>
+                </div>
+              ))}
+              <div className="relative">
+                <span className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full bg-white/40" />
+                <h3 className="font-bold text-white/90">Annual Tech Symposium</h3>
+                <div className="mt-2 flex items-center gap-3">
+                  <span className="text-[9px] font-bold uppercase tracking-[0.15em] text-white/40">
+                    Nov 28
+                  </span>
+                  <span className="rounded bg-white/[0.06] px-2 py-1 text-[8px] font-black tracking-wider text-white/55">
+                    EVENT
+                  </span>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <div className="border-t border-gray-200 dark:border-neutral-800/60 py-8">
-              <div className="grid grid-cols-7 gap-y-6 text-center">
-                {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map(d => (
-                  <div key={d} className="text-[8px] font-black tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase">{d}</div>
-                ))}
-
-                {/* Dynamic Calendar Grid */}
-                {Array(new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay()).fill("").map((_, i) => <div key={`empty-${i}`} />)}
-                {Array.from({ length: new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate() }, (_, i) => i + 1).map(day => {
-                  const isToday = new Date().getFullYear() === currentDate.getFullYear() && new Date().getMonth() === currentDate.getMonth() && new Date().getDate() === day;
-                  // Fallback for demo: if we are in May 2026, highlight the 15th to match the mock data
-                  const isDemoHighlight = currentDate.getFullYear() === 2026 && currentDate.getMonth() === 4 && day === 15;
-                  const isHighlighted = isToday || isDemoHighlight;
-
+          <div className="space-y-5">
+            <div className="rounded-3xl border border-white/[0.08] bg-[#111] p-5 sm:p-6">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-amber-400/10 text-amber-300">
+                  <Clock3 size={15} />
+                </span>
+                <h2 className="text-lg font-bold">Today’s Classes</h2>
+              </div>
+              <div className="space-y-3">
+                {[
+                  { time: "09:00 AM", subject: "Machine Learning", room: "LHC-102", icon: Terminal },
+                  { time: "11:30 AM", subject: "Cloud Computing", room: "HALL 201", icon: BookOpen },
+                ].map((course) => {
+                  const Icon = course.icon;
                   return (
-                    <div
-                      key={`day-${day}`}
-                      className={isHighlighted
-                        ? "w-8 h-8 mx-auto bg-gray-900 dark:bg-white rounded-full flex items-center justify-center text-white dark:text-black font-black text-xs shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
-                        : "text-xs font-bold text-gray-400 dark:text-white/60 flex items-center justify-center h-8"}
-                    >
-                      {day}
+                    <div key={course.subject} className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3">
+                      <Icon size={16} className="shrink-0 text-amber-300" />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-bold">{course.subject}</p>
+                        <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-white/35">
+                          {course.time} · {course.room}
+                        </p>
+                      </div>
                     </div>
                   );
                 })}
               </div>
             </div>
-          </div>
 
-          {/* Timeline */}
-          <div className="space-y-8 pt-2">
-            <div>
-              <p className="text-[9px] font-black tracking-[0.3em] text-gray-300 dark:text-white/20 uppercase border-b border-gray-100 dark:border-white/[0.05] pb-3 mb-6">Timeline</p>
-
-              <div className="space-y-8 border-l border-gray-200 dark:border-white/[0.05] ml-2">
-                {upcoming.map((item, i) => (
-                  <div key={i} className="relative pl-6">
-                    <div className="absolute -left-[4.5px] top-1.5 w-2 h-2 rounded-full bg-gray-400 dark:bg-white/40" />
-                    <h4 className="text-lg font-bold text-gray-800 dark:text-white/90 mb-1">{item.event}</h4>
-                    <div className="flex items-center gap-3">
-                      <span className="text-[9px] font-bold tracking-[0.2em] text-gray-400 dark:text-white/40 uppercase">{item.date}</span>
-                      <span className="px-2 py-0.5 bg-gray-100 dark:bg-white/[0.08] rounded text-[8px] font-black tracking-[0.1em] text-gray-500 dark:text-white/60 uppercase">{item.tag}</span>
-                    </div>
-                  </div>
-                ))}
-                {/* Padding item to match image */}
-                <div className="relative pl-6">
-                  <div className="absolute -left-[4.5px] top-1.5 w-2 h-2 rounded-full bg-gray-400 dark:bg-white/40" />
-                  <h4 className="text-lg font-bold text-gray-800 dark:text-white/90 mb-1">Annual Tech Symposium</h4>
-                  <div className="flex items-center gap-3">
-                    <span className="text-[9px] font-bold tracking-[0.2em] text-gray-400 dark:text-white/40 uppercase">NOV 28</span>
-                    <span className="px-2 py-0.5 bg-gray-100 dark:bg-white/[0.08] rounded text-[8px] font-black tracking-[0.1em] text-gray-500 dark:text-white/60 uppercase">EVENT</span>
-                  </div>
+            <div className="rounded-3xl border border-white/[0.08] bg-[#111] p-5 sm:p-6">
+              <div className="mb-4 flex items-center gap-3">
+                <BookOpen size={16} className="text-emerald-300" />
+                <h2 className="text-lg font-bold">Library</h2>
+              </div>
+              <div className="flex items-center justify-between rounded-2xl border border-emerald-400/10 bg-emerald-400/[0.03] p-3">
+                <div>
+                  <p className="text-sm font-bold">Modern OS</p>
+                  <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-white/35">
+                    Tanenbaum · 3 cycles left
+                  </p>
                 </div>
+                <span className="h-1.5 w-12 overflow-hidden rounded-full bg-white/10">
+                  <span className="block h-full w-[70%] rounded-full bg-emerald-400" />
+                </span>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Library & Daily Oracle */}
-          {/* CUSTOMIZE GAP HERE: Change gap-20 to gap-16 (smaller), gap-24 (larger), etc. */}
-          <div className="flex flex-col gap-24">
-            {/* Library */}
-            <div className="space-y-6">
-              <div className="flex items-center gap-3 px-2">
-                <div className="w-8 h-8 rounded-full border border-cyan-200 dark:border-cyan-500/20 flex items-center justify-center bg-cyan-50 dark:bg-cyan-500/10">
-                  <BookOpen size={14} className="text-cyan-600 dark:text-cyan-400" />
-                </div>
-                <h3 className="text-xl font-black italic tracking-tighter text-gray-900 dark:text-white">Library</h3>
-              </div>
-
-              <div className="space-y-4 pl-2">
-                <div className="flex items-start gap-4">
-                  <p className="text-[9px] font-black tracking-[0.1em] text-cyan-600/80 dark:text-cyan-400/80 uppercase w-16 pt-3.5">Active</p>
-                  <div className="w-4 border-t border-cyan-200 dark:border-cyan-500/30 mt-4" />
-                  
-                  <div className="flex-1 space-y-3 bg-emerald-50/50 dark:bg-emerald-500/[0.02] border border-emerald-100/50 dark:border-emerald-500/10 rounded-xl p-3 shadow-sm dark:shadow-none">
-                    <div className="flex items-center gap-3">
-                      <div className="w-7 h-7 rounded-full bg-emerald-100 dark:bg-emerald-500/20 flex items-center justify-center shrink-0">
-                         <BookOpen size={12} className="text-emerald-600 dark:text-emerald-400" />
-                      </div>
-                      <div>
-                        <h4 className="text-[12px] font-black italic text-emerald-900 dark:text-emerald-100 leading-tight">Modern OS<br/><span className="text-[9px] text-emerald-600/70 dark:text-emerald-400/60 font-bold tracking-widest not-italic">TANENBAUM</span></h4>
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <p className="text-[8px] font-black tracking-[0.2em] text-emerald-600/60 dark:text-emerald-400/50 uppercase">3 cycles left</p>
-                      <div className="w-12 h-1 bg-emerald-200/50 dark:bg-emerald-500/20 rounded-full overflow-hidden">
-                        <div className="h-full bg-emerald-500 dark:bg-emerald-400 w-[70%]" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Today's Classes */}
-            <div className="space-y-6">
-              <div className="flex items-center gap-3 px-2">
-                <div className="w-8 h-8 rounded-full border border-amber-200 dark:border-amber-500/20 flex items-center justify-center bg-amber-50 dark:bg-amber-500/10">
-                  <Clock3 size={14} className="text-amber-600 dark:text-amber-400" />
-                </div>
-                <h3 className="text-xl font-black italic tracking-tighter text-gray-900 dark:text-white">Today's Classes</h3>
-              </div>
-
-              <div className="space-y-4 pl-2">
-                <div className="flex items-start gap-4">
-                  <p className="text-[9px] font-black tracking-[0.1em] text-amber-600/80 dark:text-amber-400/80 uppercase w-16 pt-3.5">09:00 AM</p>
-                  <div className="w-4 border-t border-amber-200 dark:border-amber-500/30 mt-4" />
-                  
-                  <div className="flex items-center gap-3 bg-amber-50/50 dark:bg-amber-500/[0.02] border border-amber-100/50 dark:border-amber-500/10 rounded-xl p-2.5 pr-4 flex-1 shadow-sm dark:shadow-none">
-                    <div className="w-7 h-7 rounded-full bg-amber-100 dark:bg-amber-500/20 flex items-center justify-center">
-                       <Terminal size={12} className="text-amber-600 dark:text-amber-400" />
-                    </div>
-                    <div>
-                      <h4 className="text-[13px] font-black italic text-amber-900 dark:text-amber-100">Machine Learning</h4>
-                      <p className="text-[9px] font-bold tracking-[0.1em] text-amber-600/60 dark:text-amber-400/50 uppercase mt-0.5">LHC-102</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <p className="text-[9px] font-black tracking-[0.1em] text-gray-400 dark:text-white/30 uppercase w-16 pt-3.5">11:30 AM</p>
-                  <div className="w-4 border-t border-gray-200 dark:border-white/10 mt-4" />
-                  
-                  <div className="flex items-center gap-3 bg-sky-50/50 dark:bg-sky-500/[0.02] border border-sky-100/50 dark:border-sky-500/10 rounded-xl p-2.5 pr-4 flex-1 shadow-sm dark:shadow-none">
-                    <div className="w-7 h-7 rounded-full bg-sky-100 dark:bg-sky-500/20 flex items-center justify-center">
-                       <BookOpen size={12} className="text-sky-600 dark:text-sky-400" />
-                    </div>
-                    <div>
-                      <h4 className="text-[13px] font-black italic text-sky-900 dark:text-sky-100">Cloud Computing</h4>
-                      <p className="text-[9px] font-bold tracking-[0.1em] text-sky-600/60 dark:text-sky-400/50 uppercase mt-0.5">HALL 201</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* BOTTOM SECTIONS: Financial Gate & Notice Board */}
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-12 pt-12 border-t border-gray-100 dark:border-white/[0.05] mt-12">
-
-          <div className="space-y-6 lg:order-last border-l border-gray-100 dark:border-white/[0.05] pl-12">
-            <div className="flex items-center justify-end gap-3 px-2">
-              <div className="w-8 h-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center bg-gray-50 dark:bg-white/[0.02]">
-                <CreditCard size={14} className="text-gray-600 dark:text-white/60" />
-              </div>
-              <h3 className="text-xl font-black italic tracking-tighter text-gray-900 dark:text-white">Financial Gate</h3>
-            </div>
-
-            <div className="text-right mt-8">
-              <p className="text-[9px] font-black tracking-[0.2em] text-gray-400 dark:text-white/40 uppercase mb-2">Outstanding Account</p>
-              <h2 className="text-5xl font-black italic tracking-tighter text-gray-900 dark:text-white/90 mb-8">₹1,82,450</h2>
-
-              <button className="w-full bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300 text-white dark:text-black rounded-xl py-4 text-[10px] font-black tracking-[0.2em] uppercase flex items-center justify-center gap-2 hover:opacity-90 transition-opacity shadow-[0_0_20px_rgba(0,0,0,0.1)] dark:shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-                Sync Transaction <ChevronRight size={14} />
-              </button>
-            </div>
-          </div>
-
-          <div className="space-y-6 pr-6">
-            <div className="pt-2">
-              <NoticeBoard />
-            </div>
-          </div>
-
-        </div>
-
-        {/* FOOTER */}
-        <div className="border-t border-gray-100 dark:border-white/[0.05] mt-12 pt-16 pb-8">
-          <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1.5fr] gap-12">
-
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-8 h-8 bg-gray-900 dark:bg-white rounded-lg flex items-center justify-center text-white dark:text-black font-black text-lg">
-                  <GraduationCap size={20} />
-                </div>
-                <h2 className="text-xl font-black italic tracking-tighter text-gray-900 dark:text-white">College Portal</h2>
-              </div>
-              <p className="text-[10px] font-bold tracking-[0.15em] text-gray-500 dark:text-white/20 uppercase leading-relaxed mb-6 max-w-xs">
-                The central intelligence protocol for the modern academic experience. Empowering over 45k students through real-time data sync and architectural excellence.
-              </p>
-              <div className="flex items-center gap-4 text-[9px] font-black tracking-[0.2em] text-gray-400 dark:text-white/40 uppercase">
-                <a href="#" className="hover:text-gray-900 dark:hover:text-white">Twitter</a>
-                <a href="#" className="hover:text-gray-900 dark:hover:text-white">Github</a>
-                <a href="#" className="hover:text-gray-900 dark:hover:text-white">LinkedIn</a>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-[9px] font-black tracking-[0.2em] text-gray-400 dark:text-white/40 uppercase mb-8">Academic Support</p>
-              <div className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-8 h-8 rounded-full border border-gray-100 dark:border-white/10 flex items-center justify-center bg-gray-50 dark:bg-white/[0.02]">
-                    <User size={12} className="text-gray-400 dark:text-white/40" />
-                  </div>
-                  <div>
-                    <h5 className="text-xs font-bold text-gray-800 dark:text-white/80">IT Helpdesk</h5>
-                    <p className="text-[7px] font-black tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase mt-1">Support Node</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-8 h-8 rounded-full border border-gray-100 dark:border-white/10 flex items-center justify-center bg-gray-50 dark:bg-white/[0.02]">
-                    <BookOpen size={12} className="text-gray-400 dark:text-white/40" />
-                  </div>
-                  <div>
-                    <h5 className="text-xs font-bold text-gray-800 dark:text-white/80">Library Services</h5>
-                    <p className="text-[7px] font-black tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase mt-1">Digital Arch</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-8 h-8 rounded-full border border-gray-100 dark:border-white/10 flex items-center justify-center bg-gray-50 dark:bg-white/[0.02]">
-                    <Shield size={12} className="text-gray-400 dark:text-white/40" />
-                  </div>
-                  <div>
-                    <h5 className="text-xs font-bold text-gray-800 dark:text-white/80">Registrar Office</h5>
-                    <p className="text-[7px] font-black tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase mt-1">Identity Ver.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <p className="text-[9px] font-black tracking-[0.2em] text-gray-400 dark:text-white/40 uppercase mb-8">Direct Contact</p>
-              <div className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <Mail size={12} className="text-gray-400 dark:text-white/40" />
-                  <div>
-                    <h5 className="text-xs font-bold text-gray-800 dark:text-white/80">support@collegeportal.edu</h5>
-                    <p className="text-[7px] font-black tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase mt-1">Primary Response Node</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <Phone size={12} className="text-gray-400 dark:text-white/40" />
-                  <div>
-                    <h5 className="text-xs font-bold text-gray-800 dark:text-white/80">+1 (888) 123-4567</h5>
-                    <p className="text-[7px] font-black tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase mt-1">Emergency Uplink Available</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <MapPin size={12} className="text-gray-400 dark:text-white/40" />
-                  <div>
-                    <h5 className="text-xs font-bold text-gray-800 dark:text-white/80">Silicon Forest, SF-A12</h5>
-                    <p className="text-[7px] font-black tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase mt-1">Campus Core Coordinates</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-end">
-              <div className="bg-white dark:bg-[#111111]/80 border border-gray-200 dark:border-white/[0.04] rounded-3xl p-6 w-full max-w-[300px] shadow-sm dark:shadow-none">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)] dark:bg-emerald-400 dark:shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
-                  <h5 className="text-[10px] font-black tracking-[0.1em] text-gray-600 dark:text-white/80 uppercase">System Status: Optimal</h5>
-                </div>
-                <p className="text-[9px] font-bold tracking-[0.1em] text-gray-500 dark:text-white/40 uppercase leading-relaxed mb-6">
-                  Dashboard synchronized with campus mainframe. All protocols operating at 99.9% efficiency.
+        <section className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
+          <div className="rounded-3xl border border-white/[0.08] bg-[#111] p-5 sm:p-6">
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[9px] font-black uppercase tracking-[0.24em] text-white/35">
+                  Coursework
                 </p>
-                <button className="w-full bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/[0.05] hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-colors text-gray-700 dark:text-white rounded-xl py-3 text-[9px] font-black tracking-[0.2em] uppercase flex items-center justify-center gap-2">
-                  System Diagnostics <ExternalLink size={10} />
-                </button>
+                <h2 className="mt-1 text-lg font-bold">Pending Assignments</h2>
               </div>
+              <span className="text-[9px] font-bold uppercase tracking-wider text-white/35">
+                {pending.length} tasks
+              </span>
             </div>
-
+            <div className="space-y-3">
+              {pending.map((item) => (
+                <div key={item.title} className="flex items-center gap-3 rounded-2xl border border-white/[0.06] bg-white/[0.02] p-3">
+                  <span className={`h-2 w-2 shrink-0 rounded-full ${item.dot}`} />
+                  <p className="min-w-0 flex-1 truncate text-sm font-bold">{item.title}</p>
+                  <span className={`whitespace-nowrap rounded-full px-2 py-1 text-[8px] font-bold uppercase tracking-wide ${item.badge}`}>
+                    {item.status}
+                  </span>
+                  <span className="hidden text-[9px] font-bold uppercase tracking-wider text-white/35 sm:block">
+                    {item.due}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
 
-          <div className="flex flex-col md:flex-row items-center justify-between mt-16 pt-8 border-t border-gray-100 dark:border-white/[0.02]">
-            <p className="text-[8px] font-black tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase">
-              © 2024 College Portal Intelligence Protocol
+          <div className="rounded-3xl border border-cyan-400/10 bg-gradient-to-br from-cyan-500/[0.08] to-[#111] p-5 sm:p-6">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-cyan-300/10 bg-cyan-300/[0.06]">
+                <CreditCard size={15} className="text-cyan-300" />
+              </span>
+              <h2 className="text-lg font-bold">Financial Gate</h2>
+            </div>
+            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-white/40">
+              Outstanding Account
             </p>
-            <div className="flex items-center gap-6 mt-4 md:mt-0 text-[8px] font-black tracking-[0.2em] text-gray-400 dark:text-white/20 uppercase">
-              <a href="#" className="hover:text-gray-900 dark:hover:text-white">Privacy Encryption</a>
-              <a href="#" className="hover:text-gray-900 dark:hover:text-white">Access Agreement</a>
-              <a href="#" className="hover:text-gray-900 dark:hover:text-white">Student Codex</a>
+            <p className="mt-2 text-4xl font-black tracking-tight">₹1,82,450</p>
+            <p className="mt-2 text-xs text-white/40">
+              Tuition balance, fee ledger, and transaction sync
+            </p>
+            <button
+              type="button"
+              className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-white py-3 text-[9px] font-black uppercase tracking-[0.18em] text-black transition hover:bg-cyan-100"
+            >
+              Sync Transaction <ChevronRight size={14} />
+            </button>
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-white/[0.08] bg-[#111] p-5 sm:p-6" aria-label="Notices">
+          <NoticeBoard />
+        </section>
+
+        <footer className="grid gap-8 border-t border-white/[0.07] pt-8 md:grid-cols-3">
+          <div>
+            <div className="flex items-center gap-3">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-black">
+                <GraduationCap size={19} />
+              </span>
+              <h2 className="font-black">College Portal</h2>
+            </div>
+            <p className="mt-4 max-w-sm text-[10px] font-medium uppercase leading-relaxed tracking-wider text-white/35">
+              Unified academic workspace for schedules, library records, and semester finances.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-[9px] font-black uppercase tracking-[0.2em] text-white/35">
+              Academic Support
+            </h3>
+            <div className="mt-4 flex flex-wrap gap-4 text-xs text-white/65">
+              <span className="flex items-center gap-2"><Shield size={13} /> IT Helpdesk</span>
+              <span className="flex items-center gap-2"><BookOpen size={13} /> Library Services</span>
             </div>
           </div>
-        </div>
-
-      </div>
+          <div>
+            <h3 className="text-[9px] font-black uppercase tracking-[0.2em] text-white/35">
+              Direct Contact
+            </h3>
+            <div className="mt-4 space-y-2 text-xs text-white/65">
+              <p className="flex items-center gap-2"><Mail size={13} /> support@collegeportal.edu</p>
+              <p className="flex items-center gap-2"><Phone size={13} /> +1 (888) 123-4567</p>
+              <p className="flex items-center gap-2"><MapPin size={13} /> Campus Center, Block A</p>
+            </div>
+          </div>
+          <div className="flex items-center justify-between border-t border-white/[0.06] pt-5 text-[8px] font-bold uppercase tracking-[0.15em] text-white/30 md:col-span-3">
+            <span>© 2024 College Portal</span>
+            <span className="flex items-center gap-2">System Status: Optimal <ExternalLink size={10} /></span>
+          </div>
+        </footer>
+      </main>
     </div>
   );
 }
